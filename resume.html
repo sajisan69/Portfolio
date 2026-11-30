@@ -7,109 +7,122 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* One A4 page. Content comes from js/config.js (same source as the portfolio). */
     @page { size: A4; margin: 0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: #e9eeeb; }
-    body { font: 10.4px/1.5 "Geist", system-ui, sans-serif; color: #13201a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .page { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.12); display: grid; grid-template-columns: 64mm 1fr; }
-    .embed .page { margin: 0 auto; box-shadow: none; }
+    html { background: #eceff1; }
+    body { font: 9.6px/1.5 "Inter", system-ui, sans-serif; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     a { color: inherit; text-decoration: none; }
-    .mono { font-family: "JetBrains Mono", monospace; }
+    .page { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.12); padding: 15mm 17mm 12mm; }
+    .embed .page { margin: 0 auto; box-shadow: none; }
 
-    aside { background: #0f1a15; color: #dfe9e4; padding: 13mm 7mm 10mm 8mm; display: flex; flex-direction: column; gap: 15px; }
-    aside img { width: 34mm; height: 34mm; border-radius: 10px; object-fit: cover; border: 2px solid #3ddc97; }
-    aside h1 { font-size: 21px; line-height: 1.1; letter-spacing: -.02em; color: #fff; font-weight: 800; }
-    aside .role { color: #3ddc97; font-weight: 600; font-size: 11px; margin-top: 4px; }
-    aside h2 { font: 600 9px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #3ddc97; margin-bottom: 7px; }
-    aside ul { list-style: none; display: grid; gap: 5px; }
-    aside li { font-size: 9.8px; word-break: break-word; }
-    aside li b { display: block; color: #8fa39a; font-weight: 500; font-size: 8.6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-    .chips span { font-size: 9px; padding: 2px 7px; border-radius: 5px; background: rgba(61,220,151,.12); color: #c9f3df; }
+    header h1 { font-size: 27px; font-weight: 800; letter-spacing: .01em; text-transform: uppercase; line-height: 1.1; }
+    header .title { font-size: 12.5px; font-weight: 600; letter-spacing: .04em; margin-top: 4px; }
+    header .contact { margin-top: 9px; color: #333; line-height: 1.6; }
+    header .contact span + span::before { content: "  |  "; color: #999; white-space: pre; }
 
-    main { padding: 13mm 11mm 10mm 10mm; display: flex; flex-direction: column; gap: 13px; }
-    main h2 { font: 700 9.5px "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: #059669; padding-bottom: 4px; border-bottom: 1.5px solid #d6e5dd; margin-bottom: 8px; }
-    .summary { font-size: 10.6px; color: #2c3b34; }
-    .item { margin-bottom: 8px; }
-    .item-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-    .item h3 { font-size: 11.4px; font-weight: 700; }
-    .item .org { color: #059669; font-weight: 600; }
-    .item .date { font: 9px "JetBrains Mono", monospace; color: #5d6f67; white-space: nowrap; }
-    .item ul { margin: 3px 0 0 13px; color: #2c3b34; }
-    .item li { margin-bottom: 1px; }
-    .proj { display: grid; grid-template-columns: 1fr; gap: 5px; }
-    .proj div { font-size: 10px; color: #2c3b34; }
-    .proj b { color: #13201a; }
-    .proj .stack { font: 8.6px "JetBrains Mono", monospace; color: #5d6f67; }
+    section { border-top: 1px solid #8a8a8a; padding: 10px 0 4px; margin-top: 10px; }
+    section h2 { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 8px; }
+    .about { color: #333; text-align: justify; }
+
+    .job { margin-bottom: 9px; }
+    .job-head { display: flex; justify-content: space-between; gap: 16px; }
+    .job-head h3 { font-size: 10.6px; font-weight: 700; }
+    .job-head .right { text-align: right; color: #333; line-height: 1.4; flex: none; }
+    .job .sub { color: #444; }
+    .job ul { margin: 3px 0 0 14px; color: #333; }
+    .job li { margin-bottom: 1px; }
+
+    .skills { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; color: #333; }
+    .skills b { color: #1a1a1a; font-weight: 600; }
+
+    .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 28px; }
+    .certs h3 { font-size: 10.2px; font-weight: 700; }
+    .certs p { color: #444; }
+
     .toolbar { position: fixed; right: 16px; top: 16px; display: flex; gap: 8px; }
-    .toolbar a { font: 600 13px "Geist", sans-serif; padding: 9px 14px; border-radius: 10px; background: #13201a; color: #fff; }
+    .toolbar a { font: 600 13px "Inter", sans-serif; padding: 9px 14px; border-radius: 10px; background: #1a1a1a; color: #fff; }
     .embed .toolbar { display: none; }
-    @media print { html { background: #fff; } .page { margin: 0; box-shadow: none; } .toolbar { display: none; } }
-    @media print { .page { width: 210mm; height: 297mm; overflow: hidden; } }
-    @media screen and (max-width: 760px) { .page { width: 100%; grid-template-columns: 1fr; margin: 0; } }
+    @media print { html { background: #fff; } .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; overflow: hidden; } .toolbar { display: none; } }
+    @media screen and (max-width: 760px) { .page { width: 100%; margin: 0; padding: 24px 18px; } .certs { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="toolbar"><a href="index.html">← Portfolio</a><a id="dl" href="assets/Sabbir-Ahmed-Jisan-CV.pdf" download>Download CV</a></div>
-  <div class="page">
-    <aside id="side"></aside>
-    <main id="body"></main>
-  </div>
+  <div class="toolbar"><a href="index.html">← Portfolio</a><a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" download>Download CV</a></div>
+  <div class="page" id="cv"></div>
 
   <script src="js/config.js"></script>
   <script>
     (function () {
       if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("embed");
-      const C = window.PORTFOLIO, P = C.profile || {}, L = C.links || {};
+      const C = window.PORTFOLIO, L = C.links || {};
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const strip = (u) => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
       const NICE = { "c++": "C++", javascript: "JavaScript", python: "Python", php: "PHP", sql: "SQL", html5: "HTML5", css3: "CSS3", react: "React",
         "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
       const nice = (k) => NICE[k] || k;
       const cgpa = (C.extraStats || []).find((x) => /cgpa/i.test(x.label));
+      const exp = C.experience || [];
 
-      // ---------- sidebar ----------
+      // header
       const contact = [
-        L.email && ["Email", `<a href="mailto:${esc(L.email)}">${esc(L.email)}</a>`],
-        C.location && ["Location", esc(C.location)],
-        L.linkedin && ["LinkedIn", `<a href="${esc(L.linkedin)}">${esc(strip(L.linkedin))}</a>`],
-        L.github && ["GitHub", `<a href="${esc(L.github)}">${esc(strip(L.github))}</a>`],
-      ].filter(Boolean);
-      const stackGroups = Object.entries(C.stack || {}).map(([g, d]) => `<div><h2>${esc(g)}</h2><div class="chips">${Object.keys(d).map((k) => `<span>${esc(nice(k))}</span>`).join("")}</div></div>`).join("");
-      document.getElementById("side").innerHTML = `
-        ${C.avatar ? `<img src="${esc(C.avatar)}" alt="">` : ""}
-        <div><h1>${esc(C.name)}</h1><div class="role">${esc(C.roles?.[0] || "")} · Full-Stack Web Developer</div></div>
-        <div><h2>Contact</h2><ul>${contact.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("")}</ul></div>
-        ${stackGroups}`;
+        L.email && `<a href="mailto:${esc(L.email)}">${esc(L.email)}</a>`,
+        C.location && esc(C.location),
+        L.linkedin && `<a href="${esc(L.linkedin)}">${esc(strip(L.linkedin))}</a>`,
+        L.github && `<a href="${esc(L.github)}">${esc(strip(L.github))}</a>`,
+      ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
 
-      // ---------- main ----------
-      const exp = (C.experience || []).filter((e) => !/^(0000001)$/.test(e.hash));
-      const work = exp.filter((e) => !/b\.sc|university|fest|course|competitive/i.test(e.title + e.org));
-      const edu = exp.filter((e) => /b\.sc/i.test(e.title));
-      const projects = (C.githubImport?.pinned || []).map((p) => (typeof p === "string" ? { name: p } : p));
-      const fallback = Object.fromEntries((C.projects || []).map((p) => [p.name.toLowerCase(), p]));
-      const projRows = projects.map((p) => {
-        const title = p.title || p.name;
-        const fb = fallback[title.toLowerCase()] || fallback[p.name.toLowerCase()] || {};
-        const desc = p.desc || fb.desc || "";
-        const short = desc.split(/(?<=\.)\s/)[0];
+      // about: bio without the portfolio-specific last sentence
+      const about = String(C.bio || "").replace(/\s*I learn by shipping:.*$/, "");
+
+      // work experience = real jobs only
+      const jobs = exp.filter((e) => /manager|engineer|developer|intern/i.test(e.title) && !/b\.sc/i.test(e.title));
+      const date = (d) => String(d || "").replace("—", "–").replace(/present|now/i, "Present");
+      const jobHtml = jobs.map((e) => `
+        <div class="job">
+          <div class="job-head"><h3>${esc(e.title)}</h3><div class="right">${esc(e.org)}<br>${esc(date(e.date))}</div></div>
+          <ul>${(e.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+        </div>`).join("");
+
+      // projects (pinned order)
+      const fb = Object.fromEntries((C.projects || []).map((p) => [p.name.toLowerCase(), p]));
+      const projects = (C.githubImport?.pinned || []).map((p) => (typeof p === "string" ? { name: p } : p)).map((p) => {
+        const title = p.title || p.name, f = fb[title.toLowerCase()] || fb[p.name.toLowerCase()] || {};
+        const desc = (p.desc || f.desc || "").split(/(?<=\.)\s/)[0];
         const link = p.live ? strip(p.live) : `github.com/sajisan69/${p.name}`;
-        return `<div><b>${esc(title)}</b>: ${esc(short)}<div class="stack">${esc((p.tech || fb.tech || []).join(" · "))} · ${esc(link)}</div></div>`;
+        return `<div class="job"><div class="job-head"><h3>${esc(title)}</h3><div class="right">${esc(link)}</div></div>
+          <div class="sub">${esc(desc)} <i>(${esc((p.tech || f.tech || []).join(", "))})</i></div></div>`;
       }).join("");
-      const item = (e) => `<div class="item"><div class="item-head"><h3>${esc(e.title)} <span class="org">· ${esc(e.org)}</span></h3><span class="date">${esc(e.date)}</span></div>
-        ${e.points?.length ? `<ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>`;
-      const certs = (C.certifications || []).map((c) => `<li><b>${esc(c.title)}</b>${c.event && !c.title.includes(c.event) ? `, ${esc(c.event)}` : ""}${c.kind ? ` · ${esc(c.kind)}` : ""} <span class="date">(${esc(c.date)})</span></li>`).join("");
 
-      document.getElementById("body").innerHTML = `
-        <section><h2>Profile</h2><p class="summary">${esc(C.bio)}</p></section>
-        <section><h2>Experience</h2>${work.map(item).join("")}</section>
-        <section><h2>Education</h2>${edu.map((e) => item({ ...e, title: e.title, date: e.date === "in progress" ? "3rd year · in progress" : e.date, points: [cgpa ? `CGPA ${cgpa.value} / 4.00` : ""].filter(Boolean) })).join("")}</section>
-        <section><h2>Selected projects</h2><div class="proj">${projRows}</div></section>
-        <section><h2>Certifications & activities</h2><div class="item"><ul style="margin-left:13px">${certs}
-          <li><b>Competitive programming</b>, 50+ Codeforces problems solved in C++</li></ul></div></section>`;
+      // education
+      const edu = exp.filter((e) => /b\.sc/i.test(e.title)).map((e) => `
+        <div class="job">
+          <div class="job-head"><h3>${esc(e.title)}</h3><div class="right">${esc(e.org)}<br>3rd year · in progress</div></div>
+          ${cgpa ? `<div class="sub">CGPA ${esc(cgpa.value)} / 4.00</div>` : ""}
+        </div>`).join("");
+
+      // skills
+      const skills = Object.entries(C.stack || {}).map(([g, d]) =>
+        `<b>${esc(g[0].toUpperCase() + g.slice(1))}</b><span>${Object.keys(d).map(nice).map(esc).join(", ")}</span>`).join("")
+        + `<b>Problem solving</b><span>50+ Codeforces problems solved in C++</span>`;
+
+      // certifications (two columns)
+      const certs = (C.certifications || []).map((c) => `
+        <div><h3>${esc(c.title)}</h3><p>${esc(c.kind ? `Certificate of ${c.kind}` : "Certificate")} · ${esc(c.event && !c.title.includes(c.event) ? c.event : c.issuer)} · ${esc(c.date)}</p></div>`).join("");
+
+      document.getElementById("cv").innerHTML = `
+        <header>
+          <h1>${esc(C.name)}</h1>
+          <div class="title">${esc(C.roles?.[0] || "")} · Full-Stack Web Developer</div>
+          <div class="contact">${contact}</div>
+        </header>
+        <section><h2>About me</h2><p class="about">${esc(about)}</p></section>
+        <section><h2>Work experience</h2>${jobHtml}</section>
+        <section><h2>Education</h2>${edu}</section>
+        <section><h2>Projects</h2>${projects}</section>
+        <section><h2>Skills</h2><div class="skills">${skills}</div></section>
+        <section><h2>Certifications</h2><div class="certs">${certs}</div></section>`;
     })();
   </script>
 </body>
