@@ -114,11 +114,11 @@
       document.getElementById("cv").innerHTML = `
         <header>
           <h1>${esc(C.name)}</h1>
-          <div class="title">${esc(C.roles?.[0] || "")} · Full-Stack Web Developer</div>
+          <div class="title">${esc(C.roles?.[0] || "")} · CSE Student</div>
           <div class="contact">${contact}</div>
         </header>
         <section><h2>About me</h2><p class="about">${esc(about)}</p></section>
-        <section><h2>Work experience</h2>${jobHtml}</section>
+        ${jobHtml ? `<section><h2>Work experience</h2>${jobHtml}</section>` : ""}
         <section><h2>Education</h2>${edu}</section>
         <section><h2>Projects</h2>${projects}</section>
         <section><h2>Skills</h2><div class="skills">${skills}</div></section>

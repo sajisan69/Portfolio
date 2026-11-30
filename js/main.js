@@ -499,7 +499,6 @@
     const langs = g?.langs.length ?? Object.keys(C.stack?.languages || {}).length;
     const repos = g?.user.public_repos ?? C.fallbackStats?.repos;
     const list = [
-      C.profile?.role && ["💼", "Professional", C.profile.role],
       liveSites && ["🌐", "In production", `${liveSites} live site${liveSites > 1 ? "s" : ""} deployed, incl. a real store`],
       repos >= 10 && ["🚀", "Shipper", `${repos} public repositories`],
       langs >= 4 && ["🧠", "Polyglot", `${langs} languages in my repos`],
@@ -509,6 +508,8 @@
       cgpa && ["🎓", "Scholar", `CGPA ${cgpa.value} / 4.00`],
       C.certifications?.length && ["🏅", "Certified", `${C.certifications.length} certificates incl. cybersecurity`],
       ["🧩", "Full-stack", "From UI to REST API to MySQL"],
+      (C.certifications || []).some((c) => /appreciation/i.test(c.kind)) && ["🤝", "Volunteer", "Recognised for volunteering at SMUCT CSE Fest v3.0"],
+      ["🖥️", "Desktop apps", "Python + Tkinter apps: MusicMelody, Tenant Management"],
     ].filter(Boolean);
     el.innerHTML = list.map(([i, t, d]) => `<div class="badge-ach"><span class="medal" aria-hidden="true">${i}</span><div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></div>`).join("");
   }
@@ -826,7 +827,7 @@
       if (!e.isIntersecting) return;
       co.unobserve(e.target);
       const el = e.target, end = +el.dataset.count;
-      const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals, e.g. CGPA 3.86
+      const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals if a stat has them
       const show = (v) => (dp ? v.toFixed(dp) : fmt(Math.round(v)));
       if (reduce) return (el.textContent = show(end));
       const t0 = Date.now(), dur = 1400;
