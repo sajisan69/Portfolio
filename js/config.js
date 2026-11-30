@@ -23,8 +23,8 @@ window.PORTFOLIO = {
 
   // Typed out in the "jisan.ts" code card. Keep it short.
   profile: {
-    role: "Full-Stack Web Developer",
-    study: "B.Sc. CSE @ SMUCT · 3rd year",
+    role: "Digital & IT Manager @ Art Of Fitting",
+    study: "B.Sc. CSE @ SMUCT · CGPA 3.86",
     stack: ["JavaScript", "React", "PHP", "MySQL", "Python", "C++"],
     live: "artoffitting.com",
     openTo: ["collabs", "freelance", "hard problems"],
@@ -39,7 +39,7 @@ window.PORTFOLIO = {
     // the title / description / tags shown on the card. Leave empty to auto-pick with sortBy.
     pinned: [
       { name: "AOF-LANDING-PAGE", title: "Art of Fitting", featured: true,
-        desc: "A live e-commerce store I built for Art Of Fitting, a Bangladeshi clothing brand. Bangla-first UI, bundle pricing (3 Henleys for ৳990 + a free tee), colour and size picker, and cash-on-delivery ordering. Hand-built with HTML, CSS and JavaScript.",
+        desc: "The live e-commerce store I built and run for Art Of Fitting, where I'm Digital & IT Manager. Bangla-first UI, bundle pricing (3 Henleys for ৳990 + a free tee), colour and size picker, and cash-on-delivery ordering. Hand-built with HTML, CSS and JavaScript.",
         tech: ["HTML", "CSS", "JavaScript", "E-commerce", "Bangla UI"],
         live: "https://www.artoffitting.com", liveLabel: "Visit artoffitting.com", image: "assets/images/project-aof.jpg" },
       { name: "BookSwap", image: "assets/images/project-bookswap.jpg",
@@ -79,6 +79,7 @@ window.PORTFOLIO = {
   fallbackStats: { repos: 17 },
 
   extraStats: [
+    { label: "CGPA (out of 4.00)", value: 3.86 },
   ],
 
   // Rendered as a package.json. 0.x versions = still learning, shipping anyway.
@@ -123,7 +124,12 @@ window.PORTFOLIO = {
 
   // Rendered as `git log --graph`. Newest first.
   experience: [
-    { hash: "5h1pp3d", branch: "HEAD -> main", date: "2025 — now", title: "Building & Shipping", org: "github.com/sajisan69",
+    { hash: "a0f1771", branch: "HEAD -> main", date: "Aug 2026 — present", title: "Digital & IT Manager", org: "Art Of Fitting",
+      points: [
+        "Built and run artoffitting.com, the brand's live e-commerce store (Bangla-first UI, bundle pricing, cash-on-delivery orders)",
+        "Own the company's website, digital presence and IT",
+      ] },
+    { hash: "5h1pp3d", date: "2025 — now", title: "Building & Shipping", org: "github.com/sajisan69",
       points: [
         "Full-stack apps with PHP/MySQL REST APIs and auth (Campus Lost & Found, Student-Teacher portal)",
         "React game with multiplayer + theming (SyntaxHang)",
@@ -139,6 +145,6 @@ window.PORTFOLIO = {
     { hash: "0000001", branch: "tag: v0.1.0", date: "Jan 2025", title: "git init", org: "Joined GitHub",
       points: ["Initial commit. Never stopped pushing since."] },
     { hash: "edu0001", branch: "3rd year", date: "in progress", title: "B.Sc. in Computer Science & Engineering", org: "Shanto-Mariam University of Creative Technology",
-      points: ["Currently in 3rd year"] },
+      points: ["CGPA 3.86 / 4.00", "Currently in 3rd year"] },
   ],
 };

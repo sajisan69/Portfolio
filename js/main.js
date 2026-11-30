@@ -499,6 +499,7 @@
     const langs = g?.langs.length ?? Object.keys(C.stack?.languages || {}).length;
     const repos = g?.user.public_repos ?? C.fallbackStats?.repos;
     const list = [
+      C.profile?.role && ["💼", "Professional", C.profile.role],
       liveSites && ["🌐", "In production", `${liveSites} live site${liveSites > 1 ? "s" : ""} deployed, incl. a real store`],
       repos >= 10 && ["🚀", "Shipper", `${repos} public repositories`],
       langs >= 4 && ["🧠", "Polyglot", `${langs} languages in my repos`],
@@ -827,7 +828,7 @@
       if (!e.isIntersecting) return;
       co.unobserve(e.target);
       const el = e.target, end = +el.dataset.count;
-      const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals if a stat has them
+      const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals, e.g. CGPA 3.86
       const show = (v) => (dp ? v.toFixed(dp) : fmt(Math.round(v)));
       if (reduce) return (el.textContent = show(end));
       const t0 = Date.now(), dur = 1400;
