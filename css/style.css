@@ -847,3 +847,9 @@ footer:hover .wordmark { color: rgba(var(--accent-rgb), .9); -webkit-text-stroke
 .jisan { align-items: center; padding-top: 4%; }
 @media (max-width: 760px) { .duo-right .cutout { width: 84%; bottom: -16px; } }
 @media (max-width: 760px) { .duo-right { min-height: 360px; } .jisan { padding-top: 0; } }
+/* v5.4.2 — bigger JISAN behind the photo */
+.jisan { font-size: 1.5em; justify-items: center; }
+.jisan .word { transform: translateX(7%) scaleY(1.12); transform-origin: center; }
+@media (max-width: 1024px) { .jisan .word { transform: scaleY(1.1); } .jisan { font-size: 1.5em; } }
+@media (max-width: 760px) { .jisan { font-size: 1.9em; } .jisan .word { transform: scaleY(1.12); } }
+@media (min-width: 1025px) { .jisan .word { transform: translateX(11%) scaleY(1.12); } }
