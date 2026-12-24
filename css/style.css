@@ -1093,3 +1093,24 @@ footer { padding-inline: 0; }
 @media (min-width: 1025px) and (max-height: 800px) {
   .duo-right { --jfs: clamp(7rem, 24cqi, 16rem); --pw: min(34.8cqi, 380px); --pb: 40px; }
 }
+
+/* v6.4 — faint "JISAN" passing over the face + hover fills the whole word (like the footer wordmark) */
+.jisan-over { z-index: 3; pointer-events: none; opacity: .22; mix-blend-mode: screen; }
+[data-theme="light"] .jisan-over { mix-blend-mode: multiply; opacity: .3; }
+.jisan .char { transition: color .6s var(--ease), -webkit-text-stroke-color .6s var(--ease), transform 1.1s var(--ease); }
+.duo-right:hover .jisan:not(.jisan-over) .char { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+.duo-right:hover .jisan-over { opacity: .12; }
+@media (hover: none) { .duo-right:hover .jisan:not(.jisan-over) .char { color: transparent; } }
+/* v6.5 — more air between the JISAN letters (same overall width/height) */
+@media (min-width: 1025px) {
+  .jisan { font-stretch: 75%; font-variation-settings: "wdth" 75; }
+  .jisan .word { letter-spacing: .06em; margin-right: -.06em; }
+}
+@media (min-width: 1025px) { .jisan .word { letter-spacing: .04em; margin-right: -.04em; } }
+@media (min-width: 1025px) { .duo-right .cutout { left: calc(100% - 1.187 * var(--jfs)); } }
+/* v6.6 — on hover the lit-up letters also pass over the face, faintly */
+.duo-right:hover .jisan-over { opacity: .28; mix-blend-mode: normal; }
+.duo-right:hover .jisan-over .char { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
+[data-theme="light"] .duo-right:hover .jisan-over { opacity: .25; }
+.jisan-over { transition: opacity .6s var(--ease); }
+.duo-right:hover .jisan-over { opacity: .16; } [data-theme="light"] .duo-right:hover .jisan-over { opacity: .18; }
