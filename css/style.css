@@ -951,3 +951,20 @@ footer { margin-top: clamp(70px, 9vw, 120px); }
   .hero-bottom { padding-top: 18px; }
   .hero-bottom .hero-intro .bio { margin-bottom: 18px; font-size: 15.5px; }
 }
+
+/* v5.7 — one consistent left edge, top bar above photo, scroll badge clear of the dock */
+:root { --maxw: 1164px; }                         /* whole page narrowed instead of hero-only padding */
+@media (min-width: 1025px) {
+  .hero > .duo, .hero > .hero-bottom { padding-inline: 0; }
+  .duo { font-size: 14cqi; gap: 3.3cqi; }
+}
+@media (min-width: 1025px) and (max-height: 800px) { .duo { font-size: 12.2cqi; } }
+.hero-top { position: relative; z-index: 5; }
+.duo-right .cutout { bottom: -48px; }
+@media (min-width: 1025px) and (max-height: 800px) { .duo-right .cutout { bottom: -40px; } }
+.hero-side .scroll-badge { margin-right: 90px; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+.scrolled .hero-side .scroll-badge { opacity: 0; transform: translateY(10px); pointer-events: none; }
+@media (max-width: 1024px) { .hero-side .scroll-badge { margin-right: 0; } }
+@media (min-width: 1100px) { .cert-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .cert-info { padding: 14px 15px 16px; } .cert-info strong { font-size: 15.5px; } }
+@media (min-width: 700px) and (max-width: 1099px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cert-kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } @media (min-width: 1100px) { .cert-kind { font-size: 10.5px; letter-spacing: .03em; } }

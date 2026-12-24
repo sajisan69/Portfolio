@@ -113,6 +113,8 @@ window.PORTFOLIO = {
 
   // Certifications: shown as a list; "View certificate" opens an image preview (no download).
   certifications: [
+    { title: "Cyber Security Awareness Workshop", event: "Science Spark", issuer: "Science Spark", date: "Sep 2026", kind: "Participation",
+      image: "assets/images/cert-csa.jpg" },
     { title: "Volunteer, SMUCT CSE Fest v3.0", event: "SMUCT CSE Fest v3.0", issuer: "Dept. of CSE & CSIT, SMUCT", date: "Jul 2026", kind: "Appreciation",
       image: "assets/images/cert-volunteer.jpg" },
     { title: "Hardware Project Showcasing", event: "SMUCT CSE Fest v3.0", issuer: "Dept. of CSE & CSIT, SMUCT", date: "Jul 2026", kind: "Participation",
@@ -142,6 +144,8 @@ window.PORTFOLIO = {
       ] },
     { type: "activity", hash: "cf00a01", date: "2025 – Present", title: "Competitive Programmer", org: "Codeforces · C++",
       points: ["Solved 50+ algorithmic problems, strengthening data structures, algorithms and problem-solving skills"] },
+    { type: "activity", hash: "c5a0926", date: "Sep 2026", title: "Cyber Security Awareness Workshop", org: "Science Spark",
+      points: ["Covered online safety, digital privacy and secure internet practices (Certificate of Participation)"] },
     { type: "activity", hash: "f35t026", date: "Jul 2026", title: "Participant & Volunteer, SMUCT CSE Fest v3.0", org: "Dept. of CSE & CSIT, SMUCT",
       points: ["Presented a hardware project and competed in the Line Follower Robot contest", "Recognised with a Certificate of Appreciation for volunteering"] },
     { type: "activity", hash: "c7b3r25", date: "Nov 2025", title: "Cyber Security Program", org: "Next Level Foundation",

@@ -77,6 +77,7 @@
   const onScroll = () => {
     ticking = false;
     const vh = innerHeight;
+    document.documentElement.classList.toggle("scrolled", scrollY > 60);
     // statement words
     if (words.length) {
       const r = st.getBoundingClientRect();
