@@ -50,7 +50,8 @@
     setAccent(t) { document.documentElement.dataset.accent = t; localStorage.setItem("accent", t); readAccent(); toast(`Accent: ${t}`); },
     setTheme(t) {
       t = t || (document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-      document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); readAccent(); toast(`${t[0].toUpperCase() + t.slice(1)} mode`);
+      document.documentElement.dataset.theme = t; localStorage.setItem("theme", t); readAccent();
+      const envDl = document.getElementById("env"); if (envDl) envCard(); toast(`${t[0].toUpperCase() + t.slice(1)} mode`);
     },
     uptimeText() {
       const ms = Date.now() - new Date(C.careerStart).getTime();
@@ -792,6 +793,12 @@
   }
 
   /* ---------- hood: visitor's setup (local only) ---------- */
+  function themeRow() {
+    const site = document.documentElement.dataset.theme || "dark";
+    const chosen = !!localStorage.getItem("theme");
+    const sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return `${site} (${chosen ? "chosen" : "default"}) · system prefers ${sys}`;
+  }
   function envCard() {
     const el = $("#env"); if (!el) return;
     const ua = navigator.userAgent;
@@ -805,7 +812,7 @@
     const rows = [
       ["browser", `${browser}${ver ? " " + ver : ""} on ${os}`],
       ["screen", `${screen.width}×${screen.height} @ ${devicePixelRatio}x · viewport ${innerWidth}×${innerHeight}`],
-      ["theme", `you prefer ${matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"} mode`],
+      ["theme", themeRow()],
       navigator.hardwareConcurrency && ["cpu", `${navigator.hardwareConcurrency} logical cores${navigator.deviceMemory ? ` · ~${navigator.deviceMemory} GB RAM` : ""}`],
       conn?.effectiveType && ["network", `${conn.effectiveType.toUpperCase()}${conn.downlink ? ` · ~${conn.downlink} Mbps` : ""}`],
       ["timezone", `${tz}${C.timezone ? diff === 0 ? " · same time as me" : ` · ${Math.abs(diff)}h ${diff > 0 ? "ahead of" : "behind"} me` : ""}`],

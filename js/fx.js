@@ -95,7 +95,8 @@
         const a = c.getBoundingClientRect(), b = next.getBoundingClientRect();
         const o = clamp((a.bottom - b.top) / a.height, 0, 1);
         c.style.transform = `scale(${1 - o * 0.06})`;
-        c.style.filter = `brightness(${1 - o * 0.45})`;
+        if (document.documentElement.dataset.theme === "light") { c.style.filter = ""; c.style.opacity = String(1 - o * 0.35); }
+        else { c.style.opacity = ""; c.style.filter = `brightness(${1 - o * 0.45})`; }
       });
     }
   };

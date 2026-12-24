@@ -1014,3 +1014,40 @@ footer { padding-inline: 0; }
 .marquee-track .mq-fact { gap: 8px; } .marquee-track .mq-line { gap: 0; }
 .skill-row { grid-template-columns: 260px minmax(0, 1fr); }
 @media (max-width: 1024px) { .skill-row { grid-template-columns: minmax(0, 1fr); } .skill-row .skill-items { grid-column: auto; } }
+
+/* =====================================================================
+   v6.1 — LIGHT MODE contrast fixes (dark mode untouched)
+   ===================================================================== */
+[data-theme="light"] {
+  --accent-rgb: 77, 124, 15;      /* #4D7C0F: 4.9:1 on cream, white text on it 5.0:1 */
+  --muted: #55534d;               /* body-secondary text ≥ 6:1 */
+  --faint: #6f6c66;               /* small meta text ≥ 4.5:1 */
+  --c-punc: #6f6c66;
+}
+/* 2) Experience & Education */
+[data-theme="light"] .commit h3 { color: #0c0c0b; }
+[data-theme="light"] .commit .org,
+[data-theme="light"] .commit ul,
+[data-theme="light"] .commit-head,
+[data-theme="light"] .commit-head .type { color: #3f3d38; }
+[data-theme="light"] .commit li::before { background: #3f3d38; }
+/* 3) outlined project numbers */
+[data-theme="light"] .proj-top > span:first-child { -webkit-text-stroke: 1.6px rgba(12, 12, 11, .45); }
+/* 4) Core Web Vitals */
+[data-theme="light"] .vital.good .v, [data-theme="light"] .vital.good .r { color: #15803d; }
+[data-theme="light"] .vital.good .r { background: rgba(21, 128, 61, .1); }
+[data-theme="light"] .vital.ni .v, [data-theme="light"] .vital.ni .r { color: #b45309; }
+[data-theme="light"] .vital.ni .r { background: rgba(180, 83, 9, .1); }
+[data-theme="light"] .vital.poor .v, [data-theme="light"] .vital.poor .r { color: #b91c1c; }
+[data-theme="light"] .vital.poor .r { background: rgba(185, 28, 28, .1); }
+/* code colours and separators */
+[data-theme="light"] .code .kw { color: #6d28d9; }
+[data-theme="light"] .code .n { color: #b45309; }
+[data-theme="light"] .code .ln { color: #6f6c66; }
+[data-theme="light"] .mq-sep { color: #6f6c66; }
+[data-theme="light"] .form-out.ok { color: #15803d; }
+[data-theme="light"] .form-out.err { color: #b91c1c; }
+[data-theme="light"] .dot.live { background: #16a34a; }
+[data-theme="light"] { --accent-rgb: 66, 108, 10; }          /* #426C0A: ≥5:1 on cream and as a button background */
+[data-theme="light"] .vital .r, [data-theme="light"] .vital.good .r { color: #166534; }
+[data-theme="light"] .vital.ni .r { color: #92400e; } [data-theme="light"] .vital.poor .r { color: #991b1b; }
