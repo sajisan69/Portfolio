@@ -56,7 +56,7 @@ window.PORTFOLIO = {
       { name: "SyntaxHang", live: "", image: "assets/images/project-syntaxhang.jpg",           // TODO: live demo currently broken on GitHub Pages; add the URL back once rebuilt
         tech: ["React", "JavaScript", "Vite"] },
       { name: "Nudge-Mobile-App", title: "Nüdge", image: "assets/images/project-nudge.jpg",
-        desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time, a smoking limit and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.",
+        desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.",
         tech: ["React", "TypeScript", "Capacitor", "Android"] },
       { name: "Apex_MultiSport_Center", title: "Apex Multi Sport Center", image: "assets/images/project-apex.jpg",
         desc: "RESTful booking API and web client for a 24/7 multi-sport facility: court and reservation CRUD, overlap-based conflict detection, server-side pricing, JWT auth with an admin panel, validation and a full Postman test suite.",
@@ -108,7 +108,7 @@ window.PORTFOLIO = {
       tech: ["PHP", "MySQL", "JavaScript"], repo: "https://github.com/sajisan69/Campus_Lost_Found" },
     { name: "SyntaxHang", image: "assets/images/project-syntaxhang.jpg", desc: "A React-based word guessing game with single-player, multiplayer and theme customization.", tech: ["React", "JavaScript", "Vite"],
       repo: "https://github.com/sajisan69/SyntaxHang" },
-    { name: "Nüdge", image: "assets/images/project-nudge.jpg", desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time, a smoking limit and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.", tech: ["React", "TypeScript", "Capacitor", "Android"],
+    { name: "Nüdge", image: "assets/images/project-nudge.jpg", desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.", tech: ["React", "TypeScript", "Capacitor", "Android"],
       repo: "https://github.com/sajisan69/Nudge-Mobile-App" },
     { name: "Apex Multi Sport Center", image: "assets/images/project-apex.jpg", desc: "RESTful booking API and web client for a 24/7 multi-sport facility: court and reservation CRUD, overlap-based conflict detection, server-side pricing, JWT auth with an admin panel, validation and a full Postman test suite.", tech: ["Node.js", "Express", "MongoDB", "JWT"],
       repo: "https://github.com/sajisan69/Apex_MultiSport_Center" },
