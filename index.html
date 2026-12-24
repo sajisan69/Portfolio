@@ -10,9 +10,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sabbir Ahmed Jisan · Full-Stack Developer</title>
   <meta name="description" content="Sabbir Ahmed Jisan: CSE student and full-stack developer from Dhaka. Projects, skills, certifications and live GitHub stats.">
+  <link rel="canonical" href="https://sabbirahmedjisan.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sabbirahmedjisan.vercel.app/">
+  <meta property="og:site_name" content="Sabbir Ahmed Jisan">
   <meta property="og:title" content="Sabbir Ahmed Jisan · Full-Stack Developer">
-  <meta property="og:description" content="Full-stack developer & competitive programmer from Dhaka.">
-  <meta property="og:image" content="assets/images/jisan-portrait.jpg">
+  <meta property="og:description" content="CSE student and full-stack developer from Dhaka. Live e-commerce store, Android app, REST APIs and a real-time multiplayer game.">
+  <meta property="og:image" content="https://sabbirahmedjisan.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sabbir Ahmed Jisan, Full-Stack Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SAJisan99">
+  <meta name="twitter:title" content="Sabbir Ahmed Jisan · Full-Stack Developer">
+  <meta name="twitter:description" content="CSE student and full-stack developer from Dhaka. Live e-commerce store, Android app, REST APIs and a real-time multiplayer game.">
+  <meta name="twitter:image" content="https://sabbirahmedjisan.vercel.app/assets/og-image.jpg">
   <meta name="theme-color" content="#0a0a0a">
   <script>
     (function () {
@@ -27,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="assets/images/jisan-cutout-560.webp" imagesrcset="assets/images/jisan-cutout-400.webp 400w, assets/images/jisan-cutout-560.webp 560w" imagesizes="(max-width: 760px) 84vw, 460px" fetchpriority="high">
   <!-- fonts load without blocking the first paint -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -196,6 +208,7 @@
           <ul class="links" id="links"></ul>
         </div>
         <form id="contact-form">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true">
           <label>Your name<input name="name" required autocomplete="name" placeholder="Ada Lovelace"></label>
           <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="ada@company.com"></label>
           <label>Message<textarea name="msg" rows="4" required placeholder="Hi Jisan, I'd like to talk about…"></textarea></label>
@@ -299,9 +312,9 @@
   <canvas id="matrix" hidden></canvas>
   <div id="toast" class="toast" role="status"></div>
 
-  <script src="js/config.js"></script>
-  <script src="js/terminal.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/fx.js"></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/fx.js" defer></script>
 </body>
 </html>

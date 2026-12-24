@@ -49,3 +49,17 @@ npx serve . -l 5000        # in one terminal
 
 ## Certifications
 Listed in `certifications` in `js/config.js` (title, issuer, date, image). Visitors get an image preview only, with no download link.
+
+## GitHub data snapshot
+`assets/data/github.json` holds a saved copy of the real GitHub data (profile, repos, recent activity,
+contribution graph, Codeforces solution count). The site uses it whenever the live API is unreachable or
+rate-limited, so every number comes from one source. Refresh it any time:
+
+```bash
+node scripts/snapshot.mjs          # set GITHUB_TOKEN=... first for a higher rate limit
+```
+
+## Contact form
+Messages are sent through [FormSubmit](https://formsubmit.co) to the email in `js/config.js`.
+The very first submission triggers a one-time activation email from FormSubmit; click its link once and
+every later message arrives normally. If sending fails, the form offers a direct email link instead.

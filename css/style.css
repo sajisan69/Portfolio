@@ -968,3 +968,17 @@ footer { margin-top: clamp(70px, 9vw, 120px); }
 @media (min-width: 1100px) { .cert-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; } .cert-info { padding: 14px 15px 16px; } .cert-info strong { font-size: 15.5px; } }
 @media (min-width: 700px) and (max-width: 1099px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cert-kind { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } @media (min-width: 1100px) { .cert-kind { font-size: 10.5px; letter-spacing: .03em; } }
+
+/* v5.8 — typewriter, dock, statement legibility, contact states */
+.role-chip { min-width: min(29ch, 100%); justify-content: flex-start; }
+.statement .w { color: color-mix(in srgb, var(--text) 30%, transparent); }
+.dock { background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-color: var(--line2); box-shadow: 0 12px 40px -12px rgba(0,0,0,.6); }
+/* keep page content clear of the floating dock where the side margin is narrow */
+@media (min-width: 1025px) and (max-width: 1330px) { main { padding-inline: 84px; } .foot-row { padding-right: 70px; } }
+@media (max-width: 1024px) { .dock { right: 12px; bottom: 12px; padding: 5px; } .dock .icon-btn { height: 36px; min-width: 36px; } main { padding-bottom: 40px; } }
+.honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-out { font-family: var(--font); font-size: 14px; min-height: 1.4em; white-space: normal; }
+.form-out.ok { color: #3ddc84; }
+.form-out.err { color: #f87171; }
+.form-out a { color: var(--text); text-decoration: underline; }
+#contact-form button[disabled] { opacity: .7; cursor: progress; }

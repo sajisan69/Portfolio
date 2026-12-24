@@ -59,7 +59,8 @@
   const st = $("#statement");
   if (st && C.statement) {
     const HL = /^(live|e-commerce|android|api|real-time|multiplayer|shipping|end)$/i;
-    st.innerHTML = C.statement.split(/\s+/).map((w) => `<span class="w${HL.test(w.replace(/[,:.]/g, "")) ? " hl" : ""}">${esc(w)}</span>`).join(" ");
+    st.setAttribute("aria-label", C.statement);
+    st.innerHTML = C.statement.split(/\s+/).map((w) => `<span class="w${HL.test(w.replace(/[,:.]/g, "")) ? " hl" : ""}" aria-hidden="true">${esc(w)}</span>`).join(" ");
   }
   const words = st ? $$(".w", st) : [];
 

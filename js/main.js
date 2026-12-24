@@ -99,8 +99,17 @@
       w === w.toUpperCase() && w.length > 3 ? w[0] + w.slice(1).toLowerCase() : w).join(" ");
   }
 
+  // Saved copy of real GitHub data (assets/data/github.json, refreshed by scripts/snapshot.mjs).
+  // Used whenever the live API can't be reached, so every number still comes from one real source.
+  let snapP = null;
+  const snapshot = () => (snapP ??= fetch("assets/data/github.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  const withSnapshot = async (live, key) => {
+    try { return await live(); }
+    catch (e) { const s = await snapshot(); if (s && s[key] != null) { S.fromSnapshot = s.generatedAt || true; return s[key]; } throw e; }
+  };
+
   async function loadGitHub(u) {
-    const raw = await cached(`gh:${u}`, 36e5, async () => {
+    const raw = await withSnapshot(() => cached(`gh:${u}`, 36e5, async () => {
       const user = await getJSON(`https://api.github.com/users/${u}`);
       // up to 300 repos (3 requests), so popular-but-old repos aren't missed
       const pages = Math.min(3, Math.max(1, Math.ceil(user.public_repos / 100)));
@@ -116,7 +125,7 @@
           archived: r.archived, size: r.size, pushed_at: r.pushed_at,
         })),
       };
-    });
+    }), "github");
 
     const { user, repos } = raw;
     const own = repos.filter((r) => !r.fork);
@@ -204,23 +213,23 @@
   }
 
   async function loadCpRepo(u, repo) {
-    S.cpCount = await cached(`cp:${u}/${repo}`, 36e5, async () => {
+    S.cpCount = await withSnapshot(() => cached(`cp:${u}/${repo}`, 36e5, async () => {
       const files = await getJSON(`https://api.github.com/repos/${u}/${repo}/contents`);
       return files.filter((f) => f.type === "file" && /\.(cpp|cc|c|py|java|kt|rs|go|js)$/i.test(f.name)).length;
-    });
+    }), "cpCount");
   }
 
   async function loadEvents(u) {
-    S.events = await cached(`gh-ev:${u}`, 15 * 6e4, async () => {
+    S.events = await withSnapshot(() => cached(`gh-ev:${u}`, 15 * 6e4, async () => {
       const ev = await getJSON(`https://api.github.com/users/${u}/events/public?per_page=30`);
       return ev.map((e) => ({ type: e.type, repo: e.repo?.name, at: e.created_at, p: {
         size: e.payload?.size ?? e.payload?.commits?.length, msg: e.payload?.commits?.[e.payload.commits.length - 1]?.message,
         ref_type: e.payload?.ref_type, ref: e.payload?.ref, action: e.payload?.action } }));
-    });
+    }), "events");
   }
 
   async function loadContrib(u) {
-    return cached(`gh-contrib:${u}`, 36e5, () => getJSON(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`));
+    return withSnapshot(() => cached(`gh-contrib:${u}`, 36e5, () => getJSON(`https://github-contributions-api.jogruber.de/v4/${u}?y=last`)), "contrib");
   }
 
   /* ================= RENDER ================= */
@@ -262,7 +271,7 @@
     const show0 = (v) => (String(v).includes(".") ? String(v) : fmt(v));
     $("#stat-grid").innerHTML = items.map((s) => `<div class="stat"><div class="n" data-count="${s.value}">${show0(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join("");
     const src = $("#stats-source");
-    src.textContent = g ? `● live · github.com/${g.user.login}` : "offline copy";
+    src.textContent = !g ? "offline copy" : S.fromSnapshot ? `github.com/${g.user.login} · saved ${String(S.fromSnapshot).slice(0, 10)}` : `● live · github.com/${g.user.login}`;
     src.classList.toggle("live", !!g);
     observeCounters();
   }
@@ -478,7 +487,7 @@
       ...(S.gh?.langs.map((l) => l[0]) || []),
     ])];
     const row = items.map((t) => `<span>${esc(t)}</span>`).join("");
-    el.innerHTML = row + row; // duplicated for a seamless loop
+    el.innerHTML = row + row.replace(/<span>/g, '<span aria-hidden="true">'); // 2nd copy only for the seamless loop
   }
 
   // contribution streaks from the heatmap data
@@ -510,9 +519,7 @@
       repos >= 10 && ["🚀", "Shipper", `${repos} public repositories`],
       langs >= 4 && ["🧠", "Polyglot", `${langs} languages in my repos`],
       solved >= 25 && ["⚔️", "Problem solver", `${solved}+ Codeforces problems in C++`],
-      st?.longest >= 3 && ["🔥", "Streak", `${st.longest}-day longest contribution streak`],
       st?.best?.count >= 5 && ["⚡", "Power day", `${st.best.count} contributions on ${new Date(st.best.date).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`],
-      cgpa && ["🎓", "Scholar", `CGPA ${cgpa.value} / 4.00`],
       C.certifications?.length && ["🏅", "Certified", `${C.certifications.length} certificates incl. cybersecurity`],
       ["🧩", "Full-stack", "From UI to REST API to MySQL"],
       (C.certifications || []).some((c) => /appreciation/i.test(c.kind)) && ["🤝", "Volunteer", "Recognised for volunteering at SMUCT CSE Fest v3.0"],
@@ -870,9 +877,9 @@
       const w = S.roles[ri];
       el.textContent = w.slice(0, ci);
       if (!del && ci < w.length) { ci++; return setTimeout(step, 65); }
-      if (!del) { del = true; return setTimeout(step, 1600); }
-      if (ci > 0) { ci--; return setTimeout(step, 30); }
-      del = false; ri = (ri + 1) % S.roles.length; setTimeout(step, 250);
+      if (!del) { del = true; return setTimeout(step, 2800); }
+      if (ci > 1) { ci--; return setTimeout(step, 28); }
+      del = false; ci = 1; ri = (ri + 1) % S.roles.length; setTimeout(step, 120);
     };
     step();
   }
@@ -1083,24 +1090,31 @@
   }
 
   function contactForm() {
-    const f = $("#contact-form"), out = $("#form-out");
-    f.addEventListener("submit", (e) => {
+    const f = $("#contact-form"), out = $("#form-out"), btn = $("button[type=submit]", f);
+    const setState = (cls, html) => { out.className = `form-out ${cls}`; out.innerHTML = html; };
+    f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(f));
-      const steps = [
-        `$ curl -X POST https://${S.handle}.dev/hire \\`,
-        `    -d name="${d.name}" -d email="${d.email}"`,
-        `> Resolving host... ok`,
-        `> TLS handshake... ok`,
-        `< HTTP/1.1 200 OK`,
-        `< {"status":"received","opening":"your mail client"}`,
-      ];
-      out.textContent = "";
-      steps.forEach((l, i) => setTimeout(() => (out.textContent += l + "\n"), i * 220));
-      setTimeout(() => {
-        if (!S.links.email) { out.textContent += "! no email configured yet, reach me via the links\n"; return; }
-        location.href = `mailto:${S.links.email}?subject=${encodeURIComponent(`Hello from ${d.name}`)}&body=${encodeURIComponent(`${d.msg}\n\n— ${d.name} (${d.email})`)}`;
-      }, steps.length * 220 + 200);
+      if (d._honey) return; // bot trap
+      const to = S.links.email;
+      if (!to) return setState("err", "Email isn't configured yet. Please use the links on the left.");
+      const label = btn.innerHTML;
+      btn.disabled = true; btn.innerHTML = "Sending…"; setState("", "");
+      try {
+        const r = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: d.name, email: d.email, message: d.msg, _subject: `Portfolio message from ${d.name}`, _template: "table", _captcha: "false", _replyto: d.email }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== "true") throw new Error(j.message || `HTTP ${r.status}`);
+        f.reset();
+        setState("ok", "✓ Thanks! Your message was sent. I'll reply within a day.");
+      } catch (err) {
+        const mail = `mailto:${to}?subject=${encodeURIComponent(`Hello from ${d.name}`)}&body=${encodeURIComponent(`${d.msg}\n\n— ${d.name} (${d.email})`)}`;
+        setState("err", `Couldn't send right now. <a href="${esc(mail)}">Email me directly instead</a>.`);
+      } finally {
+        btn.disabled = false; btn.innerHTML = label;
+      }
     });
   }
 
@@ -1143,7 +1157,7 @@
         loadEvents(C.github),
         C.codeforces ? loadCodeforces(C.codeforces) : C.cpRepo ? loadCpRepo(C.github, C.cpRepo) : null,
       ])
-        .then((r) => { r.forEach((x) => x.status === "rejected" && console.warn("GitHub import:", x.reason)); renderAll(); })
+        .then((r) => { r.forEach((x) => x.status === "rejected" && console.info("GitHub data unavailable (using saved copy where possible):", String(x.reason?.message || x.reason))); renderAll(); })
     : Promise.resolve();
 
   boot().then(() => { typewriter(); clocks(); consoleFlex(); });
