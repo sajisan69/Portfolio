@@ -28,7 +28,7 @@
   /* ---------- statement: words light up while scrolling ---------- */
   const st = $("#statement");
   if (st && C.statement) {
-    const HL = /^(real|fast|live|android|api|multiplayer|shipping|use\.?)$/i;
+    const HL = /^(live|e-commerce|android|api|real-time|multiplayer|shipping|end)$/i;
     st.innerHTML = C.statement.split(/\s+/).map((w) => `<span class="w${HL.test(w.replace(/[,:.]/g, "")) ? " hl" : ""}">${esc(w)}</span>`).join(" ");
   }
   const words = st ? $$(".w", st) : [];

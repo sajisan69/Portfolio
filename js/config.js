@@ -15,10 +15,10 @@ window.PORTFOLIO = {
   location: "Uttara, Dhaka, Bangladesh",
   timezone: "Asia/Dhaka",
   avatar: "assets/images/jisan-portrait.jpg",
-  bio: "3rd-year CSE student at Shanto-Mariam University of Creative Technology. I build full-stack web apps with JavaScript, React, PHP and MySQL, and sharpen my problem-solving on Codeforces in C++. I learn by shipping: every project below is something I designed, coded and pushed myself.",
+  bio: "Computer Science & Engineering student at Shanto-Mariam University of Creative Technology, building full-stack web and mobile applications with JavaScript, TypeScript, React, Node.js, PHP and MySQL. I focus on clean, maintainable code and products that solve real problems.",
   status: "Open to internships & freelance",
   // Big statement shown in the About section; words light up as you scroll.
-  statement: "I'm a CSE student from Dhaka who turns ideas into real, fast products: a live e-commerce store, an Android app for students, a court-booking API and a multiplayer word game. I care about clean design, solid code and shipping things people actually use.",
+  statement: "I design and build software end to end, from responsive interfaces to REST APIs and databases. My work includes a live e-commerce store for a fashion brand, an Android app that helps students organise their day, a court-booking API with conflict detection and a real-time multiplayer game. I value clear code, thoughtful design and shipping products people actually use.",
   currentlyBuilding: "problem-solving skills, one Codeforces round at a time",
   editor: "VS Code",
   shell: "PowerShell + Git Bash",
@@ -127,28 +127,36 @@ window.PORTFOLIO = {
   resume: { page: "resume.html", pdf: "assets/Sabbir-Ahmed-Jisan-CV.pdf" },
 
   // Rendered as `git log --graph`. Newest first.
+  // Experience & Education timeline (newest first). type: "work" | "activity" | "education"
   experience: [
-    { hash: "a0f1771", branch: "HEAD -> main", date: "Aug 2026 — present", title: "Digital & IT Manager", org: "Art Of Fitting",
+    { type: "work", hash: "a0f1771", date: "Aug 2026 – Present", title: "Digital & IT Manager", org: "Art Of Fitting",
       points: [
-        "Built and run artoffitting.com, the brand's live e-commerce store (Bangla-first UI, bundle pricing, cash-on-delivery orders)",
-        "Own the company's website, digital presence and IT",
+        "Designed, built and maintain artoffitting.com, the brand's e-commerce storefront with a Bangla-first interface, bundle pricing and cash-on-delivery ordering",
+        "Manage the company's website, digital channels and IT operations",
       ] },
-    { hash: "5h1pp3d", date: "2025 — now", title: "Building & Shipping", org: "github.com/sajisan69",
+    { type: "work", hash: "5h1pp3d", date: "2025 – Present", title: "Full-Stack Developer (Independent Projects)", org: "Self-directed",
       points: [
-        "Full-stack apps with PHP/MySQL REST APIs and auth (Campus Lost & Found, Student-Teacher portal)",
-        "React game with multiplayer + theming (SyntaxHang)",
-        "Android app with React, TypeScript and Capacitor (Nüdge) and a Node.js/Express/MongoDB booking API (Apex)",
+        "Built REST APIs with Node.js, Express and MongoDB, and with PHP and MySQL, including authentication, role-based access and admin dashboards",
+        "Developed Nüdge, a React + TypeScript Android app (Capacitor) for students' daily routines",
+        "Created SyntaxHang, a React word game with real-time multiplayer over a WebSocket relay",
       ] },
-    { hash: "f35t026", branch: "tag: cse-fest-v3", date: "18 Jul 2026", title: "SMUCT CSE Fest v3.0", org: "Shanto-Mariam University of Creative Technology",
-      points: ["Showcased a hardware project at the Hardware Project Showcasing segment", "Competed in the Line Follower Robot event",
-        "Volunteered for the fest (Certificate of Appreciation)"] },
-    { hash: "cf00a01", date: "2025 — now", title: "Competitive Programming", org: "Codeforces · C++",
-      points: ["Solving problems daily and committing every solution to CodeForces-Solve"] },
-    { hash: "c7b3r25", date: "Nov 2025", title: "Cyber Security Course", org: "Next Level Foundation",
-      points: ["Completed the CyberSecurity Program (Certificate of Completion)"] },
-    { hash: "0000001", branch: "tag: v0.1.0", date: "Jan 2025", title: "git init", org: "Joined GitHub",
-      points: ["Initial commit. Never stopped pushing since."] },
-    { hash: "edu0001", branch: "3rd year", date: "in progress", title: "B.Sc. in Computer Science & Engineering", org: "Shanto-Mariam University of Creative Technology",
-      points: ["CGPA 3.86 / 4.00", "Currently in 3rd year"] },
+    { type: "activity", hash: "cf00a01", date: "2025 – Present", title: "Competitive Programmer", org: "Codeforces · C++",
+      points: ["Solved 50+ algorithmic problems, strengthening data structures, algorithms and problem-solving skills"] },
+    { type: "activity", hash: "f35t026", date: "Jul 2026", title: "Participant & Volunteer, SMUCT CSE Fest v3.0", org: "Dept. of CSE & CSIT, SMUCT",
+      points: ["Presented a hardware project and competed in the Line Follower Robot contest", "Recognised with a Certificate of Appreciation for volunteering"] },
+    { type: "activity", hash: "c7b3r25", date: "Nov 2025", title: "Cyber Security Program", org: "Next Level Foundation",
+      points: ["Completed a three-day cybersecurity training program (Certificate of Completion)"] },
+    { type: "education", hash: "edu0001", date: "3rd year · In progress", title: "B.Sc. in Computer Science & Engineering", org: "Shanto-Mariam University of Creative Technology",
+      points: ["CGPA 3.86 / 4.00"] },
+  ],
+
+  // Technical skills, grouped. Shown in the Skills section.
+  skills: [
+    { group: "Languages", items: ["JavaScript", "TypeScript", "C++", "Python", "PHP", "SQL"] },
+    { group: "Frontend", items: ["React", "HTML5", "CSS3", "Responsive design", "Vite"] },
+    { group: "Backend & Databases", items: ["Node.js", "Express", "REST APIs", "JWT auth", "MySQL", "MongoDB"] },
+    { group: "Mobile", items: ["Capacitor", "Android"] },
+    { group: "Tools & Platforms", items: ["Git & GitHub", "Postman", "VS Code", "Android Studio", "Vercel", "XAMPP"] },
+    { group: "Computer Science", items: ["Data structures & algorithms", "Object-oriented programming", "Competitive programming"] },
   ],
 };

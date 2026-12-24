@@ -43,31 +43,33 @@
     <section class="hero" id="top">
       <div class="hero-top mono">
         <span>Portfolio <span class="accent">©</span><span id="year-top"></span></span>
-        <span class="status-pill"><span class="dot live"></span><span data-bind="status"></span></span>
         <span class="hide-sm"><span data-bind="location"></span> · <span id="local-time"></span></span>
       </div>
 
-      <h1 class="hero-name" aria-label="Sabbir Ahmed Jisan">
-        <span class="line"><span class="word" data-split>Sabbir</span><span class="pill-photo"><img id="avatar" alt="Portrait of Sabbir Ahmed Jisan" width="720" height="720"></span></span>
-        <span class="line"><span class="word" data-split>Ahmed</span><span class="word outline" data-split>Jisan</span></span>
-      </h1>
-
-      <div class="hero-bottom">
+      <div class="hero-grid">
         <div class="hero-intro">
+          <span class="status-pill"><span class="dot live"></span><span data-bind="status"></span></span>
+          <h1 class="hero-name" aria-label="Sabbir Ahmed Jisan">
+            <span class="line"><span class="word" data-split>Sabbir</span> <span class="word" data-split>Ahmed</span></span>
+            <span class="line"><span class="word accent-word" data-split>Jisan</span></span>
+          </h1>
           <p class="role">Full-stack developer &amp; <span class="role-chip mono"><span id="role-type"></span><span class="caret"></span></span></p>
           <p class="bio" data-bind="bio"></p>
           <div class="cta">
-            <a href="#projects" class="btn primary magnetic">See my work <span aria-hidden="true">↘</span></a>
+            <a href="#projects" class="btn primary magnetic">View projects <span aria-hidden="true">↘</span></a>
             <button type="button" class="btn magnetic open-resume">View résumé</button>
             <a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" class="btn link" download>Download CV ↓</a>
           </div>
-        </div>
-        <div class="hero-side">
           <ul class="socials" id="hero-social" aria-label="Find me online"></ul>
-          <ul class="hero-chips mono">
-            <li><span class="accent">●</span> <span id="chip-repos">shipping</span></li>
-            <li>⚡ <span id="chip-cf">C++ problem solver</span></li>
-          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <span class="ghost-name" aria-hidden="true">JISAN</span>
+          <div class="portrait-card">
+            <img id="avatar" alt="Portrait of Sabbir Ahmed Jisan" width="720" height="720">
+          </div>
+          <div class="hero-chip hc1 mono"><span class="accent">●</span> <span id="chip-repos">shipping</span></div>
+          <div class="hero-chip hc2 mono">⚡ <span id="chip-cf">C++ problem solver</span></div>
           <a href="#about-me" class="scroll-badge" aria-label="Scroll down">
             <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
               <text><textPath href="#circ">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text></svg>
@@ -84,23 +86,44 @@
 
     <!-- ================= STATEMENT ================= -->
     <section id="about-me" class="statement-sec">
-      <p class="kicker mono">(01) About</p>
+      <p class="kicker mono">(01) About me</p>
       <p class="statement" id="statement"></p>
     </section>
 
     <!-- ================= PROJECTS ================= -->
     <section id="projects">
       <div class="sec-head">
-        <p class="kicker mono">(02) Selected work</p>
-        <h2>Things I've <em>built</em><sup class="mono" id="proj-count"></sup></h2>
+        <p class="kicker mono">(02) Projects</p>
+        <h2>Selected <em>projects</em><sup class="mono" id="proj-count"></sup></h2>
+        <p class="sec-note">Production sites, mobile apps and APIs. Each one designed, built and shipped by me.</p>
       </div>
       <div class="proj-grid" id="proj-grid"></div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section id="log">
+      <div class="sec-head">
+        <p class="kicker mono">(03) Experience &amp; Education</p>
+        <h2>Where I've <em>worked</em> &amp; studied</h2>
+      </div>
+      <div class="gitlog" id="gitlog"></div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="stack">
+      <div class="sec-head">
+        <p class="kicker mono">(04) Skills</p>
+        <h2>Technical <em>skills</em></h2>
+        <p class="sec-note">The languages, frameworks and tools I use to design, build and ship software.</p>
+      </div>
+      <div class="skills" id="stack-chips"></div>
+      <pre id="pkg" hidden></pre>
     </section>
 
     <!-- ================= NUMBERS ================= -->
     <section id="about">
       <div class="sec-head">
-        <p class="kicker mono">(03) By the numbers</p>
+        <p class="kicker mono">(05) Coding activity</p>
         <h2>Live from <em>GitHub</em></h2>
         <p class="sec-note"><span id="stats-source" class="tag"></span></p>
       </div>
@@ -108,66 +131,26 @@
 
       <div class="bento">
         <div class="card span-3">
-          <div class="card-head"><h3>Contribution graph</h3><span class="muted" id="contrib-total"></span></div>
+          <div class="card-head"><h3>Contributions</h3><span class="muted" id="contrib-total"></span></div>
           <div id="contrib" class="contrib"></div>
           <div class="legend muted">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>
         </div>
         <div class="card cp-card span-1" id="cp-card"></div>
-
         <div class="card span-2">
-          <div class="card-head"><h3>Languages I write</h3><span class="muted" id="lang-src"></span></div>
+          <div class="card-head"><h3>Languages</h3><span class="muted" id="lang-src"></span></div>
           <div id="langbar" class="langbar"></div>
           <ul id="langlist" class="langlist"></ul>
         </div>
-        <div class="card span-1 now-card">
-          <p class="label">Currently</p>
-          <p>Leveling up <span data-bind="currentlyBuilding"></span>.</p>
-        </div>
-        <div class="card span-1 uptime-card">
-          <p class="label">Coding since day one</p>
-          <p class="mono" id="uptime"></p>
-          <span class="muted small">live uptime counter</span>
-        </div>
-
-        <div class="card span-2 code-card">
-          <div class="win-bar"><i></i><i></i><i></i><span class="mono">jisan.ts</span><button class="copy-json mono" id="copy-json" title="Copy my profile as JSON">{ } copy as JSON</button></div>
-          <pre class="code typed" id="code-type" aria-label="Profile written as TypeScript"></pre>
-        </div>
         <div class="card span-2 activity-card">
-          <div class="card-head"><h3><span class="dot live"></span> Live GitHub activity</h3><span class="muted" id="activity-src"></span></div>
+          <div class="card-head"><h3><span class="dot live"></span> Recent activity</h3><span class="muted" id="activity-src"></span></div>
           <ul class="activity" id="activity"></ul>
         </div>
-
         <div class="card span-4 badges-card">
-          <div class="card-head"><h3>Achievements unlocked</h3><span class="muted">computed from live data</span></div>
+          <div class="card-head"><h3>Highlights</h3><span class="muted">computed from live data</span></div>
           <div class="badges" id="badges"></div>
         </div>
       </div>
-    </section>
-
-    <!-- ================= STACK ================= -->
-    <section id="stack">
-      <div class="sec-head">
-        <p class="kicker mono">(04) Toolbox</p>
-        <h2>Tech <em>stack</em></h2>
-        <p class="sec-note">Written like a <code>package.json</code>. <code>0.x</code> = still learning, shipping anyway.</p>
-      </div>
-      <div class="stack-wrap">
-        <div class="stack-chips" id="stack-chips"></div>
-        <div class="window">
-          <div class="win-bar"><i></i><i></i><i></i><span class="mono">~/jisan/package.json</span></div>
-          <pre class="code" id="pkg"></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= JOURNEY ================= -->
-    <section id="log">
-      <div class="sec-head">
-        <p class="kicker mono">(05) Journey</p>
-        <h2>The story <em>so far</em></h2>
-      </div>
-      <div class="gitlog" id="gitlog"></div>
+      <span id="uptime" hidden></span>
     </section>
 
     <!-- ================= CERTIFICATIONS ================= -->
@@ -187,7 +170,7 @@
       <div class="resume-card">
         <div class="resume-text">
           <p class="kicker mono">(07) Résumé</p>
-          <h2>Everything on <em>one page</em></h2>
+          <h2>My résumé, <em>one page</em></h2>
           <p class="muted">Experience, education, projects, skills and certifications. Always in sync with this site.</p>
           <div class="cta">
             <button type="button" class="btn primary magnetic open-resume">View résumé</button>
@@ -203,7 +186,7 @@
     <!-- ================= CONTACT ================= -->
     <section id="contact">
       <p class="kicker mono">(08) Contact</p>
-      <h2 class="contact-title">Let's build<br>something <em>great</em>.</h2>
+      <h2 class="contact-title">Let's work <em>together</em>.</h2>
       <a class="big-mail magnetic" id="big-mail" href="#">say hello ↗</a>
       <div class="contact-grid">
         <div>

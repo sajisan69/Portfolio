@@ -395,21 +395,25 @@
 
   function renderStackChips() {
     const box = $("#stack-chips"); if (!box) return;
-    const NAMES = { "c++": "C++", javascript: "JavaScript", typescript: "TypeScript", python: "Python", php: "PHP", sql: "SQL", html5: "HTML5", css3: "CSS3",
-      react: "React", "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", typescript: "TypeScript", capacitor: "Capacitor", "node.js": "Node.js", express: "Express", mongodb: "MongoDB", postman: "Postman", "android-studio": "Android Studio",
-      "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
-    const nice = (k) => NAMES[k] || k.replace(/(^|[-\s])\w/g, (m) => m.toUpperCase()).replace(/-/g, " ");
-    box.innerHTML = Object.entries(C.stack || {}).map(([g, deps]) =>
-      `<div class="chip-group"><h4>${esc(g)}</h4><div>${Object.keys(deps).map((d) => `<span>${esc(nice(d))}</span>`).join("")}</div></div>`).join("");
+    const groups = C.skills || Object.entries(C.stack || {}).map(([group, deps]) => ({ group, items: Object.keys(deps) }));
+    box.innerHTML = groups.map((g, i) => `
+      <div class="skill-row">
+        <span class="skill-no mono">${String(i + 1).padStart(2, "0")}</span>
+        <h4>${esc(g.group)}</h4>
+        <div class="skill-items">${g.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      </div>`).join("");
   }
 
   function renderLog() {
+    const TYPE = { work: "Experience", activity: "Activity", education: "Education" };
     $("#gitlog").innerHTML = S.experience.map((e) => `
-      <div class="commit">
-        <div class="commit-head"><span class="hash">${esc(e.hash)}</span>${e.branch ? `<span class="ref">(<b>${esc(e.branch)}</b>)</span>` : ""}<span class="dim">${esc(e.date)}</span></div>
-        <h3>${esc(e.title)}</h3>
-        <div class="org">@ ${esc(e.org)}</div>
-        <ul>${(e.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="commit" data-type="${esc(e.type || "work")}">
+        <div class="commit-head"><span class="when">${esc(e.date)}</span><span class="type">${esc(TYPE[e.type] || "Experience")}</span></div>
+        <div class="commit-body">
+          <h3>${esc(e.title)}</h3>
+          <div class="org">${esc(e.org)}</div>
+          ${(e.points || []).length ? `<ul>${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+        </div>
       </div>`).join("");
   }
 
