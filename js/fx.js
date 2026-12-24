@@ -15,9 +15,8 @@
     w.innerHTML = [...w.textContent].map((ch) => `<span class="char" style="--i:${n++}">${esc(ch)}</span>`).join("");
   });
   const yt = $("#year-top"); if (yt) yt.textContent = new Date().getFullYear();
-  const go = () => requestAnimationFrame(() => document.documentElement.classList.add("loaded"));
-  (document.fonts?.ready || Promise.resolve()).then(go);
-  setTimeout(go, 1200); // never wait on slow fonts
+  // start the intro on the next frame; fonts swap in when ready (never block on them)
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("loaded")));
 
   /* ---------- hero JSON (sits behind the photo), typed in ---------- */
   const jsonEl = $("#hero-json");

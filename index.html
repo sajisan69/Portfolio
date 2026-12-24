@@ -25,7 +25,10 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a0a0a'/><text x='16' y='22' text-anchor='middle' font-family='Arial' font-size='15' font-weight='800' fill='%23d4ff4f'>SJ</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/jisan-cutout-560.webp" imagesrcset="assets/images/jisan-cutout-400.webp 400w, assets/images/jisan-cutout-560.webp 560w" imagesizes="(max-width: 760px) 84vw, 460px" fetchpriority="high">
+  <!-- fonts load without blocking the first paint -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -54,7 +57,7 @@
         </span>
         <span class="duo-right">
           <span class="jisan"><span class="word" data-split>Jisan</span></span>
-          <span class="cutout"><img id="avatar" alt="" width="720" height="720"></span>
+          <span class="cutout"><img id="avatar" src="assets/images/jisan-cutout-560.webp" srcset="assets/images/jisan-cutout-400.webp 400w, assets/images/jisan-cutout-560.webp 560w" sizes="(max-width: 760px) 84vw, 460px" alt="" width="560" height="560" fetchpriority="high" decoding="async"></span>
         </span>
       </h1>
 
@@ -156,14 +159,12 @@
 
     <!-- ================= CERTIFICATIONS ================= -->
     <section id="certs">
-      <details class="certs-box">
-        <summary>
-          <span class="kicker mono">(06)</span>
-          <span class="certs-title">Certifications <sup class="mono" id="cert-count"></sup></span>
-          <span class="certs-hint mono"><span class="when-closed">Show</span><span class="when-open">Hide</span> <span class="plus" aria-hidden="true">+</span></span>
-        </summary>
-        <ul class="cert-list" id="cert-list"></ul>
-      </details>
+      <div class="sec-head">
+        <p class="kicker mono">(06) Certifications</p>
+        <h2>Certifications <sup class="mono" id="cert-count"></sup></h2>
+        <p class="sec-note">Click a certificate to preview it.</p>
+      </div>
+      <ul class="cert-grid" id="cert-list"></ul>
     </section>
 
     <!-- ================= RESUME ================= -->

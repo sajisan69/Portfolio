@@ -259,7 +259,8 @@
       { label: "Days of shipping", value: days },
       ...(C.extraStats || []),
     ].filter((s) => s && s.value != null && s.value !== 0);
-    $("#stat-grid").innerHTML = items.map((s) => `<div class="stat"><div class="n" data-count="${s.value}">0</div><div class="l">${esc(s.label)}</div></div>`).join("");
+    const show0 = (v) => (String(v).includes(".") ? String(v) : fmt(v));
+    $("#stat-grid").innerHTML = items.map((s) => `<div class="stat"><div class="n" data-count="${s.value}">${show0(s.value)}</div><div class="l">${esc(s.label)}</div></div>`).join("");
     const src = $("#stats-source");
     src.textContent = g ? `● live · github.com/${g.user.login}` : "offline copy";
     src.classList.toggle("live", !!g);
@@ -284,30 +285,16 @@
   }
 
   function renderContrib() {
-    const box = $("#contrib");
-    let days, label;
-    if (S.contrib?.contributions) {
-      days = S.contrib.contributions.map((c) => ({ date: c.date, count: c.count, level: c.level }));
-      label = `${fmt(Object.values(S.contrib.total)[0])} contributions in the last year`;
-    } else {
-      // Clearly-labelled placeholder so the layout isn't empty before GitHub is connected.
-      let seed = 7;
-      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      const start = new Date(); start.setDate(start.getDate() - 364 - start.getDay());
-      days = Array.from({ length: 371 }, (_, i) => {
-        const d = new Date(start); d.setDate(d.getDate() + i);
-        const r = rnd(), wk = d.getDay() % 6 === 0 ? 0.45 : 1;
-        return { date: d.toISOString().slice(0, 10), count: 0, level: r * wk > 0.85 ? 4 : r * wk > 0.65 ? 3 : r * wk > 0.45 ? 2 : r * wk > 0.25 ? 1 : 0 };
-      });
-      label = "sample data · connect GitHub";
-    }
-    // align first column to Sunday
-    const pad = new Date(days[0].date).getDay();
-    box.innerHTML = "<i style='visibility:hidden'></i>".repeat(pad) +
-      days.map((d, i) => `<i class="l${d.level}" title="${d.date}${S.contrib ? `: ${d.count} contributions` : ""}" style="transition-delay:${reduce ? 0 : Math.floor(i / 7) * 12}ms"></i>`).join("");
-    $("#contrib-total").textContent = label;
-    box.scrollLeft = box.scrollWidth;
-    io.observe(box);
+    const box = $("#contrib"); if (!box) return;
+    const card = box.closest(".card");
+    if (!S.contrib?.contributions?.length) { if (card) card.hidden = true; return; }
+    if (card) card.hidden = false;
+    const days = S.contrib.contributions.slice(-371);
+    const pad = new Date(days[0].date).getDay(); // first column starts on Sunday
+    box.innerHTML = "<i class='pad'></i>".repeat(pad) +
+      days.map((d) => `<i class="l${d.level}" title="${d.date}: ${d.count} contribution${d.count === 1 ? "" : "s"}"></i>`).join("");
+    box.classList.add("in");
+    $("#contrib-total").textContent = `${fmt(Object.values(S.contrib.total)[0])} contributions in the last year`;
   }
 
   function renderPkg() {
@@ -561,6 +548,9 @@
       rows = S.gh.recent.map((r) => ["↑", `Pushed to ${link(`${S.gh.user.login}/${r.name}`)}`, r.lang || "", r.at]);
       $("#activity-src").textContent = "latest pushes";
     }
+    const card = el.closest(".card"), langCard = $("#langbar")?.closest(".card");
+    if (card) card.hidden = !rows.length;
+    if (langCard) langCard.classList.toggle("span-4", !rows.length);
     el.innerHTML = rows.length ? rows.map(([i, t, m, at]) => `<li><span class="ico">${i}</span><div>${t}${m ? `<span class="msg">${esc(String(m).split("\n")[0])}</span>` : ""}</div><span class="when">${ago(at)}</span></li>`).join("")
       : `<li class="muted">Activity appears here once GitHub is reachable.</li>`;
   }
@@ -646,13 +636,20 @@
     const el = $("#cert-list"); if (!el) return;
     const list = C.certifications || [];
     el.closest("section").hidden = !list.length;
-    $("#cert-count").textContent = list.length;
+    const cnt = $("#cert-count"); if (cnt) cnt.textContent = `(${String(list.length).padStart(2, "0")})`;
     el.innerHTML = list.map((c, i) => `
-      <li class="cert-row">
-        <div><strong>${esc(c.title)}</strong><span class="meta">${esc([c.issuer, c.date].filter(Boolean).join(" · "))}</span></div>
-        <button type="button" class="btn" data-i="${i}">View certificate</button>
+      <li class="cert-card">
+        <button type="button" data-i="${i}" aria-label="View ${esc(c.title)} certificate">
+          <span class="cert-thumb"><img src="${esc(c.image)}" alt="" loading="lazy" draggable="false"></span>
+          <span class="cert-info">
+            <span class="cert-kind mono">${esc(c.kind || "Certificate")} · ${esc(c.date || "")}</span>
+            <strong>${esc(c.title)}</strong>
+            <span class="meta">${esc(c.issuer || c.event || "")}</span>
+          </span>
+        </button>
       </li>`).join("");
     el.querySelectorAll("[data-i]").forEach((b) => b.addEventListener("click", () => openCert(+b.dataset.i)));
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
   }
   function openCert(i) {
     const c = (C.certifications || [])[i]; if (!c) return;
@@ -750,7 +747,11 @@
     const V = { LCP: null, CLS: 0, FCP: null, TTFB: null, INP: null };
     const T = { LCP: [2500, 4000], CLS: [0.1, 0.25], FCP: [1800, 3000], TTFB: [800, 1800], INP: [200, 500] };
     const NAME = { LCP: "Largest paint", CLS: "Layout shift", FCP: "First paint", TTFB: "Server response", INP: "Interaction delay" };
+    const card = el.closest(".card");
     const draw = () => {
+      const measured = ["LCP", "FCP", "CLS"].filter((k) => V[k] != null);
+      const allGood = measured.length === 3 && measured.every((k) => V[k] <= T[k][0]);
+      if (card) card.hidden = !allGood;
       el.innerHTML = Object.keys(T).filter((k) => k !== "TTFB" || V.TTFB != null).slice(0, 4).map((k) => {
         const v = V[k];
         if (v == null) return `<div class="vital wait"><div class="v">—</div><div class="k">${k} · ${NAME[k]}<span class="r">${k === "INP" ? "click anything" : "measuring"}</span></div></div>`;
@@ -840,7 +841,7 @@
   /* ================= INTERACTION ================= */
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.15 });
+  }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
   function observeCounters() {
     const co = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -849,10 +850,10 @@
       const el = e.target, end = +el.dataset.count;
       const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals, e.g. CGPA 3.86
       const show = (v) => (dp ? v.toFixed(dp) : fmt(Math.round(v)));
-      if (reduce) return (el.textContent = show(end));
-      const t0 = Date.now(), dur = 1400;
+      if (reduce || dp || end < 20) return (el.textContent = show(end)); // CGPA & small numbers: show as-is
+      const t0 = Date.now(), dur = 700, from = Math.floor(end * 0.85);
       const tick = () => {
-        const p = Math.min(1, (Date.now() - t0) / dur), v = end * (1 - Math.pow(1 - p, 4));
+        const p = Math.min(1, (Date.now() - t0) / dur), v = from + (end - from) * (1 - Math.pow(1 - p, 3));
         el.textContent = show(v);
         if (p < 1) setTimeout(tick, 16);
       };
@@ -984,7 +985,7 @@
       ["Projects", "section", go("#projects")],
       ["Tech stack", "section", go("#stack")],
       ["Journey", "section", go("#log")],
-      ["Certifications", "section", () => { const d = $("#certs details"); if (d) d.open = true; go("#certs")(); }],
+      ["Certifications", "section", go("#certs")],
       ["View résumé", "resume", openResume],
       ["Download CV (PDF)", "resume", () => { const a = document.createElement("a"); a.href = C.resume?.pdf || "assets/Sabbir-Ahmed-Jisan-CV.pdf"; a.download = ""; a.click(); }],
       ["Contact me", "section", go("#contact")],
