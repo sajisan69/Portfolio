@@ -49,6 +49,23 @@
     else { let i = 0; paint(0); setTimeout(function step() { i = Math.min(total, i + 3); paint(i); if (i < total) setTimeout(step, 18); }, 900); }
   }
 
+  /* ---------- hero: keep photo + "JISAN" locked together ----------
+     Photo is centred on the "S"; "JISAN" is centred vertically on the eye-to-chin area of the photo. */
+  const duoR = $(".duo-right"), jWord = $(".jisan .word"), photo = $(".duo-right .cutout img");
+  const placeHero = () => {
+    if (!duoR || !jWord || !photo) return;
+    const chars = jWord.querySelectorAll(".char");
+    const S = chars[2] || jWord;                        // J I [S] A N
+    const d = duoR.getBoundingClientRect(), sR = S.getBoundingClientRect();
+    duoR.style.setProperty("--cx", `${sR.left + sR.width / 2 - d.left}px`);
+    const p = photo.getBoundingClientRect();
+    if (!p.height) return;
+    const faceY = p.top + p.height * 0.44 - d.top;        // between eyes (~0.33) and chin (~0.55)
+    duoR.style.setProperty("--jy", `${faceY}px`);
+  };
+  // Positions are computed in CSS (v6.3) so nothing moves while loading; placeHero() is kept for debugging only.
+  window.__placeHero = placeHero;
+
   /* ---------- big email button ---------- */
   const mail = $("#big-mail");
   const email = S.links?.email || C.links?.email;
