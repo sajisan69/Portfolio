@@ -413,6 +413,21 @@
       </div>`).join("");
   }
 
+  function renderSocial() {
+    const el = $("#hero-social"); if (!el) return;
+    const I = {
+      github: '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>',
+      linkedin: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/>',
+      twitter: '<path d="M17.8 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L5 21H1.8l7.5-8.6L1.5 3h6.6l4.5 5.6zm-1.1 16.2h1.8L7.4 4.7H5.5z"/>',
+      email: '<path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.1L4 7v.2l8 5.2 8-5.2V7z"/>',
+    };
+    const NAME = { github: "GitHub", linkedin: "LinkedIn", twitter: "X", email: "Email" };
+    el.innerHTML = Object.keys(I).filter((k) => S.links[k]).map((k) => {
+      const href = k === "email" ? `mailto:${S.links[k]}` : S.links[k];
+      return `<li><a href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener"'} aria-label="${NAME[k]}" title="${NAME[k]}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">${I[k]}</svg></a></li>`;
+    }).join("");
+  }
+
   function renderLinks() {
     const icons = { email: "Email", github: "GitHub", linkedin: "LinkedIn", twitter: "X / Twitter", website: "Website", resume: "Résumé" };
     $("#links").innerHTML = Object.entries(S.links).filter(([, v]) => v && !/^https?:\/\/(www\.)?[a-z]+\.com\/(in\/)?$/i.test(v))
@@ -813,7 +828,7 @@
   }
 
   function renderAll() {
-    bindText(); renderStats(); renderLangs(); renderContrib(); renderCP(); renderPkg(); renderStackChips(); renderProjects(); renderLog(); renderLinks();
+    bindText(); renderStats(); renderLangs(); renderContrib(); renderCP(); renderPkg(); renderStackChips(); renderProjects(); renderLog(); renderLinks(); renderSocial();
     const nf = $("#neofetch"); if (nf) nf.innerHTML = neofetchText();
     renderMarquee(); renderBadges(); renderActivity(); renderCerts();
   }
@@ -1129,6 +1144,15 @@
 
   boot().then(() => { typewriter(); clocks(); consoleFlex(); });
   shortcuts();
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", (e) => {
+      const el = e.target.closest?.(".proj, .card, .stat, .commit, .chip-group, .hood-item");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
   vitals();
   envCard();
   ghReady.then(typeCode);

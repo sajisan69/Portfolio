@@ -40,25 +40,26 @@
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero-text">
-        <p class="prompt mono"><span class="accent">➜</span> <span class="muted">~</span> whoami</p>
-        <h1>Hi, I'm <span class="hl" data-bind="name"></span></h1>
+        <p class="status-pill"><span class="dot live"></span><span data-bind="status"></span></p>
+        <h1><span class="hello">Hi, I'm</span><span class="hl" data-bind="name"></span></h1>
         <p class="role">I'm a <span class="role-chip mono"><span id="role-type"></span><span class="caret"></span></span></p>
         <p class="bio" data-bind="bio"></p>
         <div class="cta">
           <a href="#projects" class="btn primary">See my projects <span aria-hidden="true">→</span></a>
           <button type="button" class="btn open-resume">View résumé</button>
-          <a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" class="btn" download>Download CV <span aria-hidden="true">↓</span></a>
+          <a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" class="btn ghost" download>Download CV <span aria-hidden="true">↓</span></a>
         </div>
-        <ul class="facts">
-          <li><span class="dot live"></span><span data-bind="status"></span></li>
-          <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="location"></span></li>
-          <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="local-time" class="mono"></span> local</li>
-        </ul>
+        <div class="hero-foot">
+          <ul class="socials" id="hero-social" aria-label="Find me online"></ul>
+          <ul class="facts">
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="location"></span></li>
+            <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="local-time" class="mono"></span> local</li>
+          </ul>
+        </div>
       </div>
 
       <div class="hero-photo">
-        <div class="photo-win">
-          <div class="win-bar"><i></i><i></i><i></i><span class="mono">jisan.jpg</span></div>
+        <div class="portrait">
           <img id="avatar" alt="Portrait of Sabbir Ahmed Jisan" width="720" height="720">
         </div>
         <div class="float-chip c1 mono"><span class="accent">●</span> <span id="chip-repos">shipping</span></div>
@@ -71,10 +72,19 @@
       <div class="marquee-track mono" id="marquee"></div>
     </div>
 
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="sec-title">
+        <h2>Selected work</h2>
+        <p class="muted">Real projects, from a live store to a mobile app. Open the running site or read the code.</p>
+      </div>
+      <div class="proj-grid" id="proj-grid"></div>
+    </section>
+
     <!-- ABOUT / AT A GLANCE -->
     <section id="about">
       <div class="sec-title">
-        <h2>About me, in numbers</h2>
+        <h2>By the numbers</h2>
         <p class="muted">Live from my GitHub. <span id="stats-source" class="tag"></span></p>
       </div>
       <div class="stat-grid" id="stat-grid"></div>
@@ -118,19 +128,10 @@
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="sec-title">
-        <h2>Things I've built</h2>
-        <p class="muted">Real projects, live where possible. Click through to the code or the running site.</p>
-      </div>
-      <div class="proj-grid" id="proj-grid"></div>
-    </section>
-
     <!-- STACK -->
     <section id="stack">
       <div class="sec-title">
-        <h2>My tech stack</h2>
+        <h2>Tech stack</h2>
         <p class="muted">Written like a <code>package.json</code>. <code>0.x</code> means still learning and shipping anyway. Hover any line.</p>
       </div>
       <div class="stack-wrap">
@@ -145,9 +146,21 @@
     <!-- JOURNEY -->
     <section id="log">
       <div class="sec-title">
-        <h2>My journey so far</h2>
+        <h2>Journey</h2>
+        <p class="muted">Work, study and milestones, written like a git log.</p>
       </div>
       <div class="gitlog" id="gitlog"></div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs">
+      <details class="certs-box">
+        <summary>
+          <span class="certs-title"><strong>Certifications</strong><span class="count mono" id="cert-count"></span></span>
+          <span class="certs-hint muted"><span class="when-closed">Show list</span><span class="when-open">Hide list</span> <span class="chev" aria-hidden="true">▾</span></span>
+        </summary>
+        <ul class="cert-list" id="cert-list"></ul>
+      </details>
     </section>
 
     <!-- RESUME -->
@@ -165,17 +178,6 @@
           <iframe src="resume.html?embed" title="Résumé preview" tabindex="-1" loading="lazy"></iframe>
         </button>
       </div>
-    </section>
-
-    <!-- CERTIFICATIONS -->
-    <section id="certs">
-      <details class="certs-box">
-        <summary>
-          <span class="certs-title"><strong>Certifications</strong><span class="count mono" id="cert-count"></span></span>
-          <span class="certs-hint muted"><span class="when-closed">Show list</span><span class="when-open">Hide list</span> <span class="chev" aria-hidden="true">▾</span></span>
-        </summary>
-        <ul class="cert-list" id="cert-list"></ul>
-      </details>
     </section>
 
     <!-- CONTACT -->
@@ -196,22 +198,6 @@
       </div>
     </section>
 
-    <!-- PLAYGROUND (optional extra) -->
-    <section id="terminal">
-      <details class="playground">
-        <summary>
-          <span><span class="accent mono">&gt;_</span> <strong>Bonus: open the terminal playground</strong></span>
-          <span class="muted small">a tiny shell that knows everything on this page</span>
-        </summary>
-        <div class="term-win">
-          <div class="win-bar dark"><i></i><i></i><i></i><span class="mono" id="term-title"></span></div>
-          <div class="term" id="term">
-            <div id="term-out"></div>
-            <div class="term-line"><span class="ps1" id="ps1"></span><input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>
-          </div>
-        </div>
-      </details>
-    </section>
     <!-- UNDER THE HOOD -->
     <section id="hood" class="hood">
       <div class="sec-title">
@@ -238,6 +224,22 @@
           <dl class="env" id="env"></dl>
         </div>
       </div>
+    </section>
+    <!-- PLAYGROUND (optional extra) -->
+    <section id="terminal">
+      <details class="playground">
+        <summary>
+          <span><span class="accent mono">&gt;_</span> <strong>Bonus: open the terminal playground</strong></span>
+          <span class="muted small">a tiny shell that knows everything on this page</span>
+        </summary>
+        <div class="term-win">
+          <div class="win-bar dark"><i></i><i></i><i></i><span class="mono" id="term-title"></span></div>
+          <div class="term" id="term">
+            <div id="term-out"></div>
+            <div class="term-line"><span class="ps1" id="ps1"></span><input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal input"></div>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 
