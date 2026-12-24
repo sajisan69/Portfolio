@@ -17,6 +17,8 @@ window.PORTFOLIO = {
   avatar: "assets/images/jisan-portrait.jpg",
   bio: "3rd-year CSE student at Shanto-Mariam University of Creative Technology. I build full-stack web apps with JavaScript, React, PHP and MySQL, and sharpen my problem-solving on Codeforces in C++. I learn by shipping: every project below is something I designed, coded and pushed myself.",
   status: "Open to internships & freelance",
+  // Big statement shown in the About section; words light up as you scroll.
+  statement: "I'm a CSE student from Dhaka who turns ideas into real, fast products: a live e-commerce store, an Android app for students, a court-booking API and a multiplayer word game. I care about clean design, solid code and shipping things people actually use.",
   currentlyBuilding: "problem-solving skills, one Codeforces round at a time",
   editor: "VS Code",
   shell: "PowerShell + Git Bash",

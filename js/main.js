@@ -993,7 +993,6 @@
       ["Run neofetch", "terminal", term("neofetch")],
       ["sudo hire-me", "terminal", term("sudo hire-me")],
       ["Toggle dark mode", "theme", () => S.setTheme()],
-      ...["mint", "blue", "violet", "amber"].map((t) => [`Accent colour: ${t}`, "theme", () => S.setAccent(t)]),
       ["Enter the Matrix", "fun", matrix],
     ].filter(Boolean);
     let items = [], sel = 0;
