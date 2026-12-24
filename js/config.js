@@ -5,12 +5,14 @@
 window.PORTFOLIO = {
   name: "Sabbir Ahmed Jisan",
   handle: "jisan",                 // terminal prompt: jisan@portfolio
+  title: "Full-Stack Web Developer",          // main title (CV heading, terminal whoami)
+  // Rotating words after "Full-stack developer &" in the hero: each adds something new.
   roles: [
-    "Full-Stack Web Developer",
     "CSE Student",
     "Competitive Programmer",
-    "PHP + MySQL Backend Builder",
-    "Learning Daily",
+    "Android App Developer",
+    "PHP & Node.js Backend Builder",
+    "REST API Designer",
   ],
   location: "Uttara, Dhaka, Bangladesh",
   timezone: "Asia/Dhaka",

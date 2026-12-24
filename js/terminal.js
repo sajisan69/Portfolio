@@ -12,7 +12,7 @@
         .map(([k, c]) => `  <span class="ok">${k.padEnd(12)}</span><span class="muted">${c.desc}</span>`)
         .join("\n") + `\n\n<span class="muted">There are also a few hidden commands. Good luck.</span>`,
     },
-    whoami: { desc: "who is this person", run: (S) => `${esc(S.name)}: ${esc(S.roles[0])}\n${esc(S.bio)}` },
+    whoami: { desc: "who is this person", run: (S) => `${esc(S.name)}: ${esc(window.PORTFOLIO.title || S.roles[0])}\n${esc(S.bio)}` },
     neofetch: { desc: "system info", run: (S) => S.neofetchText() },
     ls: { desc: "list files", run: () => FILES.map((f) => `<span class="ok">${f}</span>`).join("  ") },
     cat: {

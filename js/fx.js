@@ -24,7 +24,7 @@
     const skills = (C.skills || []).flatMap((g) => g.items).filter((x) => /^(JavaScript|TypeScript|React|Node\.js|PHP|MySQL|MongoDB|C\+\+)$/.test(x));
     const repoUser = (S.links?.github || C.links?.github || "").replace(/^https?:\/\/(www\.)?/, "");
     const data = [
-      ["name", C.name], ["role", (C.roles || [])[0] || "Developer"], ["location", "Dhaka, Bangladesh"],
+      ["name", C.name], ["role", C.title || (C.roles || [])[0] || "Developer"], ["location", "Dhaka, Bangladesh"],
       ["education", "B.Sc. CSE @ SMUCT"], ["stack", skills.slice(0, 4)], ["projects", (C.githubImport?.pinned || []).length || 6],
       ["github", repoUser], ["openTo", ["internships", "freelance"]],
     ];

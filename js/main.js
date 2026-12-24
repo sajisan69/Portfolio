@@ -322,7 +322,7 @@
       `<span class="p">{</span>`,
       `  ${k("name")}: ${q(S.handle)},`,
       `  ${k("version")}: ${q(`${years}.${new Date().getMonth() + 1}.0`)},`,
-      `  ${k("description")}: ${q(S.roles[0])},`,
+      `  ${k("description")}: ${q(C.title || S.roles[0])},`,
       `  ${k("license")}: ${q("MIT")},`,
       `  ${k("scripts")}: <span class="p">{</span> ${k("dev")}: ${q("coffee && code")}, ${k("test")}: ${q("ship --on-friday")} <span class="p">}</span>,`,
     ];
@@ -446,7 +446,7 @@
       ["Host", S.location],
       ["Uptime", S.uptimeText().split(" ").slice(0, 2).join(" ")],
       ["Shell", C.shell || "zsh"],
-      ["Role", S.roles[0]],
+      ["Role", C.title || S.roles[0]],
       ["Langs", langs],
       ["Editor", C.editor || "VS Code"],
       g ? ["GitHub", `@${g.user.login} · ${g.user.public_repos} repos${g.stars >= 5 ? ` · ${fmt(g.stars)}★` : ""}`] : null,
