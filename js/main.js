@@ -396,7 +396,7 @@
   function renderStackChips() {
     const box = $("#stack-chips"); if (!box) return;
     const NAMES = { "c++": "C++", javascript: "JavaScript", typescript: "TypeScript", python: "Python", php: "PHP", sql: "SQL", html5: "HTML5", css3: "CSS3",
-      react: "React", "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git",
+      react: "React", "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", typescript: "TypeScript", capacitor: "Capacitor", "node.js": "Node.js", express: "Express", mongodb: "MongoDB", postman: "Postman", "android-studio": "Android Studio",
       "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
     const nice = (k) => NAMES[k] || k.replace(/(^|[-\s])\w/g, (m) => m.toUpperCase()).replace(/-/g, " ");
     box.innerHTML = Object.entries(C.stack || {}).map(([g, deps]) =>
@@ -461,7 +461,7 @@
 
   /* ================= DEVELOPER FLEX ================= */
   const NICE = { "c++": "C++", javascript: "JavaScript", typescript: "TypeScript", python: "Python", php: "PHP", sql: "SQL", html5: "HTML5", css3: "CSS3",
-    react: "React", "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git",
+    react: "React", "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", typescript: "TypeScript", capacitor: "Capacitor", "node.js": "Node.js", express: "Express", mongodb: "MongoDB", postman: "Postman", "android-studio": "Android Studio",
     "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
   const nice = (k) => NICE[k] || k.replace(/(^|[-\s])\w/g, (m) => m.toUpperCase()).replace(/-/g, " ");
 
@@ -510,7 +510,7 @@
       C.certifications?.length && ["🏅", "Certified", `${C.certifications.length} certificates incl. cybersecurity`],
       ["🧩", "Full-stack", "From UI to REST API to MySQL"],
       (C.certifications || []).some((c) => /appreciation/i.test(c.kind)) && ["🤝", "Volunteer", "Recognised for volunteering at SMUCT CSE Fest v3.0"],
-      ["🖥️", "Desktop apps", "Python + Tkinter apps: MusicMelody, Tenant Management"],
+      ["📱", "Mobile + API", "Android app (Nüdge) and a Node/MongoDB REST API (Apex)"],
     ].filter(Boolean);
     el.innerHTML = list.map(([i, t, d]) => `<div class="badge-ach"><span class="medal" aria-hidden="true">${i}</span><div><strong>${esc(t)}</strong><span>${esc(d)}</span></div></div>`).join("");
   }

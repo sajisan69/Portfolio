@@ -60,7 +60,7 @@
       const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const strip = (u) => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
       const NICE = { "c++": "C++", javascript: "JavaScript", python: "Python", php: "PHP", sql: "SQL", html5: "HTML5", css3: "CSS3", react: "React",
-        "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
+        "responsive-design": "Responsive design", mysql: "MySQL", "rest-api": "REST APIs", xampp: "XAMPP", git: "Git", typescript: "TypeScript", capacitor: "Capacitor", "node.js": "Node.js", express: "Express", mongodb: "MongoDB", postman: "Postman", "android-studio": "Android Studio", "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
       const nice = (k) => NICE[k] || k;
       const cgpa = (C.extraStats || []).find((x) => /cgpa/i.test(x.label));
       const exp = C.experience || [];

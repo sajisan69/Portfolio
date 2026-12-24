@@ -50,10 +50,12 @@ window.PORTFOLIO = {
         tech: ["PHP", "MySQL", "JavaScript", "REST API"] },
       { name: "SyntaxHang", live: "", image: "assets/images/project-syntaxhang.jpg",           // TODO: live demo currently broken on GitHub Pages; add the URL back once rebuilt
         tech: ["React", "JavaScript", "Vite"] },
-      { name: "MusicMelody", image: "assets/images/project-musicmelody.jpg", tech: ["Python", "Tkinter", "NLP"] },
-      { name: "Tenant-Management-", title: "Tenant Management System", image: "assets/images/project-tenant.jpg",
-        desc: "Tenant & building management system in Python with a Tkinter admin panel and CLI: role-based login, flats & occupancy, rent verification, maintenance tickets, notices, receipts and CSV financial reports.",
-        tech: ["Python", "Tkinter", "OOP", "JSON / CSV"] },
+      { name: "Nudge-Mobile-App", title: "Nüdge", image: "assets/images/project-nudge.jpg",
+        desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time, a smoking limit and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.",
+        tech: ["React", "TypeScript", "Capacitor", "Android"] },
+      { name: "Apex_MultiSport_Center", title: "Apex Multi Sport Center", image: "assets/images/project-apex.jpg",
+        desc: "RESTful booking API and web client for a 24/7 multi-sport facility: court and reservation CRUD, overlap-based conflict detection, server-side pricing, JWT auth with an admin panel, validation and a full Postman test suite.",
+        tech: ["Node.js", "Express", "MongoDB", "JWT", "REST API"] },
     ],
     projects: "auto",         // "auto" = repos if github is set, else the list below | "github" | "manual" | "both"
     topN: 6,
@@ -84,10 +86,10 @@ window.PORTFOLIO = {
 
   // Rendered as a package.json. 0.x versions = still learning, shipping anyway.
   stack: {
-    languages: { "c++": "^1.0.0", javascript: "^1.0.0", python: "^0.8.0", php: "^0.8.0", sql: "^0.6.0" },
-    frontend:  { html5: "^1.0.0", css3: "^1.0.0", react: "^0.5.0", "responsive-design": "^1.0.0" },
-    backend:   { php: "^0.8.0", mysql: "^0.6.0", "rest-api": "^0.5.0", xampp: "^0.8.0" },
-    tools:     { git: "^1.0.0", "github-pages": "^1.0.0", tkinter: "^0.5.0", "vs-code": "^1.0.0" },
+    languages: { "c++": "^1.0.0", javascript: "^1.0.0", typescript: "^0.5.0", python: "^0.8.0", php: "^0.8.0", sql: "^0.6.0" },
+    frontend:  { html5: "^1.0.0", css3: "^1.0.0", react: "^0.5.0", capacitor: "^0.3.0", "responsive-design": "^1.0.0" },
+    backend:   { "node.js": "^0.5.0", express: "^0.5.0", mongodb: "^0.5.0", php: "^0.8.0", mysql: "^0.6.0", "rest-api": "^0.5.0" },
+    tools:     { git: "^1.0.0", postman: "^0.5.0", "android-studio": "^0.3.0", "github-pages": "^1.0.0", "vs-code": "^1.0.0" },
   },
 
   // Used only if GitHub import is off or unreachable.
@@ -101,10 +103,10 @@ window.PORTFOLIO = {
       tech: ["PHP", "MySQL", "JavaScript"], repo: "https://github.com/sajisan69/Campus_Lost_Found" },
     { name: "SyntaxHang", image: "assets/images/project-syntaxhang.jpg", desc: "A React-based word guessing game with single-player, multiplayer and theme customization.", tech: ["React", "JavaScript", "Vite"],
       repo: "https://github.com/sajisan69/SyntaxHang" },
-    { name: "MusicMelody", image: "assets/images/project-musicmelody.jpg", desc: "Python Tkinter app that detects mood from text input and recommends songs, with a mood analyzer and optional audio playback.", tech: ["Python", "Tkinter", "NLP"],
-      repo: "https://github.com/sajisan69/MusicMelody" },
-    { name: "Tenant Management System", image: "assets/images/project-tenant.jpg", desc: "Tenant & building management in Python with a Tkinter admin panel: role-based login, flats & occupancy, rent verification, maintenance, notices and CSV reports.", tech: ["Python", "Tkinter", "OOP"],
-      repo: "https://github.com/sajisan69/Tenant-Management-" },
+    { name: "Nüdge", image: "assets/images/project-nudge.jpg", desc: "Daily-life app for Bangladeshi students: food and calories, Salah times, study routine, sleep, screen time, a smoking limit and money, with a daily Nüdge Score. React + TypeScript, shipped to Android with Capacitor.", tech: ["React", "TypeScript", "Capacitor", "Android"],
+      repo: "https://github.com/sajisan69/Nudge-Mobile-App" },
+    { name: "Apex Multi Sport Center", image: "assets/images/project-apex.jpg", desc: "RESTful booking API and web client for a 24/7 multi-sport facility: court and reservation CRUD, overlap-based conflict detection, server-side pricing, JWT auth with an admin panel, validation and a full Postman test suite.", tech: ["Node.js", "Express", "MongoDB", "JWT"],
+      repo: "https://github.com/sajisan69/Apex_MultiSport_Center" },
   ],
 
   // Certifications: shown as a list; "View certificate" opens an image preview (no download).
@@ -133,7 +135,7 @@ window.PORTFOLIO = {
       points: [
         "Full-stack apps with PHP/MySQL REST APIs and auth (Campus Lost & Found, Student-Teacher portal)",
         "React game with multiplayer + theming (SyntaxHang)",
-        "Python OOP projects: CLI tenant management system, Tkinter mood-based music recommender",
+        "Android app with React, TypeScript and Capacitor (Nüdge) and a Node.js/Express/MongoDB booking API (Apex)",
       ] },
     { hash: "f35t026", branch: "tag: cse-fest-v3", date: "18 Jul 2026", title: "SMUCT CSE Fest v3.0", org: "Shanto-Mariam University of Creative Technology",
       points: ["Showcased a hardware project at the Hardware Project Showcasing segment", "Competed in the Line Follower Robot event",
