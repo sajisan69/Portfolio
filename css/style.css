@@ -778,3 +778,59 @@ footer:hover .wordmark { color: rgba(var(--accent-rgb), .9); -webkit-text-stroke
   .split-right .cutout { width: 76%; bottom: 0; }
   .json-card { top: 0; }
 }
+
+/* =====================================================================
+   v5.4 — SABBIR AHMED left · JISAN behind the cut-out photo on the right
+   ===================================================================== */
+.hero { min-height: min(100svh, 960px); gap: 0; padding-bottom: 34px; }
+.duo {
+  flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 2vw;
+  font: 800 clamp(58px, 11.6vw, 186px)/.84 var(--display); letter-spacing: -.05em; text-transform: uppercase; margin: 2vh 0 0;
+}
+.duo .word { display: block; overflow: hidden; padding-bottom: .03em; }
+.duo .char { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--i) * 40ms + 150ms); }
+.loaded .duo .char { transform: none; }
+.duo-left { position: relative; z-index: 2; }
+.duo-right { position: relative; align-self: stretch; display: grid; place-items: center; min-height: clamp(360px, 58vh, 620px); }
+.jisan { position: absolute; inset: 0; display: grid; place-items: center; z-index: 0; font-size: 1.32em; }
+.jisan .char { color: transparent; -webkit-text-stroke: 2px var(--accent); }
+.duo-right .cutout {
+  position: absolute; z-index: 1; left: 50%; bottom: -34px; width: min(100%, 560px);
+  transform: translate(-50%, 40px); opacity: 0; transition: transform 1.4s var(--ease) .5s, opacity 1s .5s;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,.55));
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+}
+.loaded .duo-right .cutout { transform: translate(-50%, 0); opacity: 1; }
+.duo-right .cutout img { width: 100%; height: auto; }
+.hero-bottom { position: relative; z-index: 3; padding-top: 28px; border-top: 1px solid var(--line); background: none; }
+.hero-bottom .hero-intro { display: block; }
+.hero-bottom .hero-intro .bio { margin-bottom: 24px; }
+
+@media (max-width: 1024px) {
+  .duo { grid-template-columns: minmax(0, 1fr); font-size: 15vw; }
+  .duo-left { display: flex; gap: .2em; flex-wrap: wrap; }
+  .duo-right { min-height: 420px; }
+}
+@media (max-width: 760px) {
+  .duo { font-size: 17vw; }
+  .duo-right { min-height: 380px; }
+  .jisan { font-size: 1.3em; }
+  .jisan .char { -webkit-text-stroke-width: 1.4px; }
+  .duo-right .cutout { width: 86%; bottom: -20px; }
+  .hero-side { justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .duo .char { transform: none; } .duo-right .cutout { transform: translate(-50%, 0); opacity: 1; }
+}
+.jisan { font-size: 1.62em; align-items: center; }
+@media (max-width: 1024px) { .jisan { font-size: 1.55em; } }
+@media (max-width: 760px) {
+  .duo { gap: 0; }
+  .duo-right { min-height: 360px; margin-top: -10px; }
+  .jisan { font-size: 1.7em; align-items: start; padding-top: 8px; }
+}
+.jisan { font-size: 1.16em; }
+.jisan .word { white-space: nowrap; }
+@media (max-width: 1024px) { .jisan { font-size: 1.35em; } }
+@media (max-width: 760px) { .jisan { font-size: 1.45em; align-items: center; padding-top: 0; } }
+@media (max-width: 760px) { .jisan { font-size: 1.75em; } }
