@@ -999,3 +999,16 @@ footer { margin-top: clamp(70px, 9vw, 120px); }
 footer { padding-inline: 0; }
 .foot-row { width: min(calc(100% - 2 * var(--pad)), calc(var(--maxw) - 2 * var(--pad))); max-width: none; margin-inline: auto; padding-inline: 0; }
 @media (min-width: 1025px) and (max-width: 1330px) { .foot-row { width: min(calc(100% - 168px), calc(var(--maxw) - 168px)); padding-right: 0; } }
+
+/* v6 — terminal-style status line (replaces the tool-name marquee) */
+.marquee-track { font: 500 clamp(14px, 1.15vw, 16px)/1 var(--mono); letter-spacing: 0; color: var(--muted); gap: 0; animation-duration: 48s; }
+.marquee-track .mq-line { display: inline-flex; align-items: center; gap: 0; white-space: nowrap; padding-right: 56px; }
+.marquee-track .mq-line::after { content: none !important; }
+.marquee-track span::after { content: none !important; }
+.marquee-track span:nth-child(even) { color: inherit; -webkit-text-stroke: 0; }
+.mq-prompt { color: var(--accent); font-weight: 700; margin-right: 14px; }
+.mq-fact { display: inline-flex; gap: 8px; }
+.mq-k { color: var(--muted); }
+.mq-v { color: var(--text); }
+.mq-sep { color: var(--faint); margin: 0 18px; }
+.marquee-track .mq-fact { gap: 8px; } .marquee-track .mq-line { gap: 0; }

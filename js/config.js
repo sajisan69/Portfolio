@@ -19,6 +19,8 @@ window.PORTFOLIO = {
   status: "Open to internships & freelance",
   // Big statement shown in the About section; words light up as you scroll.
   statement: "I design and build software end to end, from responsive interfaces to REST APIs and databases. My work includes a live e-commerce store for a fashion brand, an Android app that helps students organise their day, a court-booking API with conflict detection and a real-time multiplayer game. I value clear code, thoughtful design and shipping products people actually use.",
+  // First item of the terminal status line under the hero.
+  currently: "building Nüdge v2",
   currentlyBuilding: "problem-solving skills, one Codeforces round at a time",
   editor: "VS Code",
   shell: "PowerShell + Git Bash",

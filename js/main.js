@@ -262,7 +262,7 @@
       cf?.rating ? { label: `CF rating · ${cf.rank}`, value: cf.rating } : null,
       cf?.maxRating && cf.maxRating !== cf.rating ? { label: "CF max rating", value: cf.maxRating } : null,
       g ? { label: "Languages used", value: g.langs.length } : null,
-      g?.deployed ? { label: "Live deployments", value: g.deployed } : null,
+      { label: "Live deployments", value: S.projectList().filter((p) => p.live).length },
       g && g.stars >= 5 ? { label: "GitHub stars", value: g.stars } : (!g && fb.stars) ? { label: "GitHub stars", value: fb.stars } : null,
       g && g.user.followers >= 10 ? { label: "Followers", value: g.user.followers } : null,
       { label: "Days of shipping", value: days },
@@ -482,14 +482,24 @@
     "github-pages": "GitHub Pages", tkinter: "Tkinter", "vs-code": "VS Code" };
   const nice = (k) => NICE[k] || k.replace(/(^|[-\s])\w/g, (m) => m.toUpperCase()).replace(/-/g, " ");
 
+  // Terminal-style status line built from the same data as the rest of the page.
   function renderMarquee() {
     const el = $("#marquee"); if (!el) return;
-    const items = [...new Set([
-      ...Object.values(C.stack || {}).flatMap((g) => Object.keys(g).map(nice)),
-      ...(S.gh?.langs.map((l) => l[0]) || []),
-    ])];
-    const row = items.map((t) => `<span>${esc(t)}</span>`).join("");
-    el.innerHTML = row + row.replace(/<span>/g, '<span aria-hidden="true">'); // 2nd copy only for the seamless loop
+    const solved = S.cf?.solved ?? S.cpCount;
+    const live = S.projectList().filter((p) => p.live).length;
+    const repos = S.gh?.user.public_repos ?? C.fallbackStats?.repos;
+    const facts = [
+      C.currently && ["currently", C.currently],
+      solved && ["solved", `${solved}+ CF problems`],
+      live && ["deployed", `${live} live site${live > 1 ? "s" : ""}`],
+      repos && ["shipped", `${repos} public repos`],
+      C.status && ["status", C.status.toLowerCase()],
+      C.location && ["based in", C.location.split(",").slice(-2).join(",").trim()],
+    ].filter(Boolean);
+    const line = `<span class="mq-line"><span class="mq-prompt">$</span>${facts.map(([k, v]) =>
+      `<span class="mq-fact"><span class="mq-k">${esc(k)}:</span> <span class="mq-v">${esc(v)}</span></span>`).join('<span class="mq-sep">·</span>')}</span>`;
+    el.innerHTML = line + line.replace('<span class="mq-line">', '<span class="mq-line" aria-hidden="true">');
+    el.closest(".marquee")?.setAttribute("aria-label", facts.map(([k, v]) => `${k}: ${v}`).join(", "));
   }
 
   // contribution streaks from the heatmap data
