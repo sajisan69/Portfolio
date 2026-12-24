@@ -930,3 +930,24 @@ footer { margin-top: clamp(70px, 9vw, 120px); }
 @media (max-width: 760px) { .duo-right { height: 360px; } }
 .hero-top { height: 44px; line-height: 1; } .hero-top > span { white-space: nowrap; }
 @media (max-width: 760px) { .hero-top { height: 64px; } .hero-top .status-pill { white-space: normal; } }
+
+/* v5.6 — hero content pulled toward the centre as one block (top bar stays full width) */
+@media (min-width: 1025px) {
+  .hero > .duo, .hero > .hero-bottom { padding-inline: clamp(24px, 4.5vw, 96px); }
+  .hero > .hero-bottom { border-top-color: transparent; }
+}
+/* name + side padding scale with the hero's own width, so 1280/1440/1920 all match */
+@media (min-width: 1025px) {
+  .hero { container-type: inline-size; }
+  .hero > .duo, .hero > .hero-bottom { padding-inline: 5cqi; }
+  .duo { font-size: 12.6cqi; gap: 3cqi; }
+  .duo .word { white-space: nowrap; }
+}
+/* short laptop screens (e.g. 1280×720): keep the buttons above the fold */
+@media (min-width: 1025px) and (max-height: 800px) {
+  .duo { font-size: 11cqi; margin-top: 0; }
+  .duo-right { height: 54vh; }
+  .duo-right .cutout { width: min(72%, 380px); bottom: -24px; }
+  .hero-bottom { padding-top: 18px; }
+  .hero-bottom .hero-intro .bio { margin-bottom: 18px; font-size: 15.5px; }
+}
