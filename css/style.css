@@ -1012,3 +1012,5 @@ footer { padding-inline: 0; }
 .mq-v { color: var(--text); }
 .mq-sep { color: var(--faint); margin: 0 18px; }
 .marquee-track .mq-fact { gap: 8px; } .marquee-track .mq-line { gap: 0; }
+.skill-row { grid-template-columns: 260px minmax(0, 1fr); }
+@media (max-width: 1024px) { .skill-row { grid-template-columns: minmax(0, 1fr); } .skill-row .skill-items { grid-column: auto; } }

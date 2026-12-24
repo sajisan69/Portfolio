@@ -396,7 +396,6 @@
     const groups = C.skills || Object.entries(C.stack || {}).map(([group, deps]) => ({ group, items: Object.keys(deps) }));
     box.innerHTML = groups.map((g, i) => `
       <div class="skill-row">
-        <span class="skill-no mono">${String(i + 1).padStart(2, "0")}</span>
         <h4>${esc(g.group)}</h4>
         <div class="skill-items">${g.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
       </div>`).join("");
