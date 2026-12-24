@@ -386,7 +386,9 @@
         <span class="btn">Open GitHub ↗</span>
       </a>`);
     }
+    const more = cards.length > list.length ? cards.pop() : "";
     $("#proj-grid").innerHTML = cards.join("");
+    const moreBox = $("#proj-more"); if (moreBox) moreBox.innerHTML = more;
   }
 
   function renderStackChips() {
@@ -850,24 +852,7 @@
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
-  function observeCounters() {
-    const co = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      co.unobserve(e.target);
-      const el = e.target, end = +el.dataset.count;
-      const dp = (String(el.dataset.count).split(".")[1] || "").length; // keep decimals, e.g. CGPA 3.86
-      const show = (v) => (dp ? v.toFixed(dp) : fmt(Math.round(v)));
-      if (reduce || dp || end < 20) return (el.textContent = show(end)); // CGPA & small numbers: show as-is
-      const t0 = Date.now(), dur = 700, from = Math.floor(end * 0.85);
-      const tick = () => {
-        const p = Math.min(1, (Date.now() - t0) / dur), v = from + (end - from) * (1 - Math.pow(1 - p, 3));
-        el.textContent = show(v);
-        if (p < 1) setTimeout(tick, 16);
-      };
-      tick();
-    }), { threshold: 0.5 });
-    document.querySelectorAll("[data-count]").forEach((el) => co.observe(el));
-  }
+  function observeCounters() { /* numbers render at their final value; no count-up (avoids mismatched mid-animation values) */ }
 
   function typewriter() {
     const el = $("#role-type");
