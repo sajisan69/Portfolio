@@ -14,7 +14,7 @@ window.PORTFOLIO = {
   ],
   location: "Uttara, Dhaka, Bangladesh",
   timezone: "Asia/Dhaka",
-  avatar: "assets/images/jisan-portrait.jpg",
+  avatar: "assets/images/jisan-cutout.png",
   bio: "Computer Science & Engineering student at Shanto-Mariam University of Creative Technology, building full-stack web and mobile applications with JavaScript, TypeScript, React, Node.js, PHP and MySQL. I focus on clean, maintainable code and products that solve real problems.",
   status: "Open to internships & freelance",
   // Big statement shown in the About section; words light up as you scroll.

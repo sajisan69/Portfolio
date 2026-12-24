@@ -19,6 +19,37 @@
   (document.fonts?.ready || Promise.resolve()).then(go);
   setTimeout(go, 1200); // never wait on slow fonts
 
+  /* ---------- hero JSON (sits behind the photo), typed in ---------- */
+  const jsonEl = $("#hero-json");
+  if (jsonEl) {
+    const skills = (C.skills || []).flatMap((g) => g.items).filter((x) => /^(JavaScript|TypeScript|React|Node\.js|PHP|MySQL|MongoDB|C\+\+)$/.test(x));
+    const repoUser = (S.links?.github || C.links?.github || "").replace(/^https?:\/\/(www\.)?/, "");
+    const data = [
+      ["name", C.name], ["role", (C.roles || [])[0] || "Developer"], ["location", "Dhaka, Bangladesh"],
+      ["education", "B.Sc. CSE @ SMUCT"], ["stack", skills.slice(0, 4)], ["projects", (C.githubImport?.pinned || []).length || 6],
+      ["github", repoUser], ["openTo", ["internships", "freelance"]],
+    ];
+    const T = [];
+    const t = (c, x) => T.push([c, x]);
+    t("p", "{\n");
+    data.forEach(([k, v], i) => {
+      t("", "  "); t("k", `"${k}"`); t("p", ": ");
+      if (Array.isArray(v)) { t("p", "["); v.forEach((x, j) => { t("s", `"${x}"`); if (j < v.length - 1) t("p", ", "); }); t("p", "]"); }
+      else if (typeof v === "number") t("n", String(v));
+      else t("s", `"${v}"`);
+      t("p", i < data.length - 1 ? ",\n" : "\n");
+    });
+    t("p", "}");
+    const total = T.reduce((a, [, x]) => a + x.length, 0);
+    const paint = (n) => {
+      let left = n, out = "";
+      for (const [c, x] of T) { if (left <= 0) break; const part = x.slice(0, left); left -= part.length; out += c ? `<span class="${c}">${esc(part)}</span>` : esc(part); }
+      jsonEl.innerHTML = out + '<span class="cur"></span>';
+    };
+    if (reduce) paint(total);
+    else { let i = 0; paint(0); setTimeout(function step() { i = Math.min(total, i + 3); paint(i); if (i < total) setTimeout(step, 18); }, 900); }
+  }
+
   /* ---------- big email button ---------- */
   const mail = $("#big-mail");
   const email = S.links?.email || C.links?.email;

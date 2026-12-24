@@ -43,38 +43,37 @@
     <section class="hero" id="top">
       <div class="hero-top mono">
         <span>Portfolio <span class="accent">©</span><span id="year-top"></span></span>
+        <span class="status-pill"><span class="dot live"></span><span data-bind="status"></span></span>
         <span class="hide-sm"><span data-bind="location"></span> · <span id="local-time"></span></span>
       </div>
 
-      <div class="hero-grid">
-        <div class="hero-intro">
-          <span class="status-pill"><span class="dot live"></span><span data-bind="status"></span></span>
-          <h1 class="hero-name" aria-label="Sabbir Ahmed Jisan">
-            <span class="line"><span class="word" data-split>Sabbir</span> <span class="word" data-split>Ahmed</span></span>
-            <span class="line"><span class="word accent-word" data-split>Jisan</span></span>
+      <div class="split">
+        <div class="split-left">
+          <h1 class="split-name" aria-label="Sabbir Ahmed Jisan">
+            <span class="line"><span class="word" data-split>Sabbir</span></span>
+            <span class="line"><span class="word" data-split>Ahmed</span></span>
+            <span class="line last"><span class="word" data-split>Jisan</span></span>
           </h1>
-          <p class="role">Full-stack developer &amp; <span class="role-chip mono"><span id="role-type"></span><span class="caret"></span></span></p>
-          <p class="bio" data-bind="bio"></p>
-          <div class="cta">
-            <a href="#projects" class="btn primary magnetic">View projects <span aria-hidden="true">↘</span></a>
-            <button type="button" class="btn magnetic open-resume">View résumé</button>
-            <a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" class="btn link" download>Download CV ↓</a>
+          <div class="hero-intro">
+            <p class="role">Full-stack developer &amp; <span class="role-chip mono"><span id="role-type"></span><span class="caret"></span></span></p>
+            <p class="bio" data-bind="bio"></p>
+            <div class="cta">
+              <a href="#projects" class="btn primary magnetic">View projects <span aria-hidden="true">↘</span></a>
+              <button type="button" class="btn magnetic open-resume">View résumé</button>
+              <a href="assets/Sabbir-Ahmed-Jisan-CV.pdf" class="btn link" download>Download CV ↓</a>
+            </div>
+            <ul class="socials" id="hero-social" aria-label="Find me online"></ul>
           </div>
-          <ul class="socials" id="hero-social" aria-label="Find me online"></ul>
         </div>
 
-        <div class="hero-visual">
-          <span class="ghost-name" aria-hidden="true">JISAN</span>
-          <div class="portrait-card">
-            <img id="avatar" alt="Portrait of Sabbir Ahmed Jisan" width="720" height="720">
+        <div class="split-right">
+          <div class="json-card" aria-hidden="true">
+            <div class="win-bar"><i></i><i></i><i></i><span class="mono">jisan.json</span></div>
+            <pre class="json mono" id="hero-json"></pre>
           </div>
+          <div class="cutout"><img id="avatar" alt="Sabbir Ahmed Jisan" width="720" height="720"></div>
           <div class="hero-chip hc1 mono"><span class="accent">●</span> <span id="chip-repos">shipping</span></div>
           <div class="hero-chip hc2 mono">⚡ <span id="chip-cf">C++ problem solver</span></div>
-          <a href="#about-me" class="scroll-badge" aria-label="Scroll down">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-              <text><textPath href="#circ">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text></svg>
-            <span>↓</span>
-          </a>
         </div>
       </div>
     </section>
