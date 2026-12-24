@@ -171,7 +171,7 @@
           r.forks_count > 0 && `${fmt(r.forks_count)} fork${r.forks_count > 1 ? "s" : ""}`,
           r.pushed_at && `updated ${ago(r.pushed_at)}`,
         ].filter(Boolean),
-        repo: r.html_url,
+        repo: r._pin && "repo" in r._pin ? r._pin.repo : r.html_url,   // a pin can hide the code link with repo: ""
         live: r._pin && "live" in r._pin ? r._pin.live : r.homepage?.trim() || "",
         liveLabel: r._pin?.liveLabel,
         image: r._pin?.image || "",

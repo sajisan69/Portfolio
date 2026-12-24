@@ -43,7 +43,8 @@ window.PORTFOLIO = {
       { name: "AOF-LANDING-PAGE", title: "Art of Fitting", featured: true,
         desc: "The live e-commerce store I built and run for Art Of Fitting, where I'm Digital & IT Manager. Bangla-first UI, bundle pricing (3 Henleys for ৳990 + a free tee), colour and size picker, and cash-on-delivery ordering. Hand-built with HTML, CSS and JavaScript.",
         tech: ["HTML", "CSS", "JavaScript", "E-commerce", "Bangla UI"],
-        live: "https://www.artoffitting.com", liveLabel: "Visit artoffitting.com", image: "assets/images/project-aof.jpg" },
+        live: "https://www.artoffitting.com", liveLabel: "Visit artoffitting.com", image: "assets/images/project-aof.jpg",
+        repo: "" },   // no "View code" button for this client project
       { name: "BookSwap", image: "assets/images/project-bookswap.jpg",
         desc: "Book-sharing platform: upload a book to earn points, spend points to download what others share. Search, trending, wishlist, history and dark mode.",
         tech: ["JavaScript", "HTML", "CSS"] },
@@ -98,7 +99,7 @@ window.PORTFOLIO = {
   projects: [
     { name: "Art of Fitting", featured: true, image: "assets/images/project-aof.jpg", live: "https://www.artoffitting.com", liveLabel: "Visit artoffitting.com",
       desc: "Live production e-commerce site for a Bangladeshi clothing brand. Bangla-first UI, bundle pricing, colour and size picker, and cash-on-delivery ordering.",
-      tech: ["HTML", "CSS", "JavaScript", "E-commerce"], repo: "https://github.com/sajisan69/AOF-LANDING-PAGE" },
+      tech: ["HTML", "CSS", "JavaScript", "E-commerce"] },
     { name: "BookSwap", image: "assets/images/project-bookswap.jpg", desc: "Book-sharing platform: upload a book to earn points, spend points to download what others share.",
       tech: ["JavaScript", "HTML", "CSS"], repo: "https://github.com/sajisan69/BookSwap", live: "https://sajisan69.github.io/BookSwap/" },
     { name: "Campus Lost & Found", image: "assets/images/project-campus.jpg", desc: "Report and find lost items on campus: login, item reports, search & filters, admin dashboard. PHP REST API + MySQL.",
