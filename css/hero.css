@@ -1,0 +1,14 @@
+/* ---------- First screen: stretching name, photo made of squares ---------- */
+.duo-left .char { font-variation-settings: "wdth" calc(76 + var(--f, 0) * 24); }
+@media (min-width: 1025px) {
+  .duo-left { font-size: 1.44em; line-height: .83; letter-spacing: -.022em; }
+  .duo-left .word { overflow-x: visible; overflow-y: clip; }
+  .hero .role { font-size: clamp(20px, 1.75vw, 27px); }
+}
+@media (min-width: 1025px) and (min-height: 801px) { .duo-left { font-size: 1.24em; } } /* taller screens already use bigger type */
+.bits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- About: one big statement ---------- */
+.statement-sec { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.statement { font-size: clamp(30px, 4.7vw, 68px); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; text-wrap: pretty; }
+.statement .w.hl.on { color: var(--accent); }
