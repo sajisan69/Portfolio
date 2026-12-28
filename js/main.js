@@ -278,17 +278,12 @@
   }
 
   function renderLangs() {
-    let langs, srcLabel;
-    if (S.gh?.langs.length) { langs = S.gh.langs; srcLabel = `${S.gh.langs.length} languages · share of repos`; }
-    else {
-      const l = C.stack?.languages || {};
-      const w = Object.entries(l).map(([k, v]) => [k, parseFloat(String(v).replace(/[^\d.]/g, "")) || 1]);
-      const t = w.reduce((a, b) => a + b[1], 0) || 1;
-      langs = w.map(([k, v]) => [k.charAt(0).toUpperCase() + k.slice(1), (v / t) * 100]).sort((a, b) => b[1] - a[1]);
-      srcLabel = "from config";
-    }
+    // Only real repo data: without it the card is hidden rather than showing invented percentages.
+    const langs = S.gh?.langs || [];
+    $("#langbar").closest(".card").hidden = !langs.length;
+    if (!langs.length) return;
     const top = langs.slice(0, 8);
-    $("#lang-src").textContent = srcLabel;
+    $("#lang-src").textContent = `${langs.length} languages · share of repos`;
     $("#langbar").innerHTML = top.map(([l, p], i) => `<span title="${esc(l)} ${p.toFixed(1)}%" style="background:${langColor(l, i)}" data-w="${p}"></span>`).join("");
     $("#langlist").innerHTML = top.map(([l, p], i) => `<li><i style="background:${langColor(l, i)}"></i>${esc(l)}<em>${p.toFixed(1)}%</em></li>`).join("");
     setTimeout(() => document.querySelectorAll("#langbar span").forEach((s) => (s.style.width = s.dataset.w + "%")), 80);
@@ -694,7 +689,7 @@
   }
 
   /* ---------- hood: source files, wc, code peek ---------- */
-  const SRC = ["index.html", "css/main.css", "js/main.js", "js/terminal.js", "js/config.js"];
+  const SRC = ["index.html", "css/style.css", "css/upgrade.css", "css/sections.css", "css/finish.css", "css/ending.css", "js/main.js", "js/fx.js", "js/upgrade.js", "js/sections.js", "js/finish.js", "js/ending.js", "js/terminal.js", "js/config.js"];
   let srcP = null;
   const getSources = () => (srcP ??= location.protocol.startsWith("http")
     ? Promise.all(SRC.map((f) => fetch(f).then((r) => (r.ok ? r.text() : "")).catch(() => ""))).then((t) => SRC.map((f, i) => ({ f, t: t[i] })))
@@ -1020,6 +1015,7 @@
     const run = (i) => { const a = items[i]; if (a) { hide(); a[2](); } };
     S.openPalette = show;
     $("#open-palette").addEventListener("click", show);
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) $("#open-palette kbd").textContent = "Ctrl K";
     inp.addEventListener("input", () => { sel = 0; render(); });
     inp.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % items.length; render(); }

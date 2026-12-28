@@ -1,0 +1,53 @@
+/* ---------- Experience: big rolling year on the left, story lights up on the right ---------- */
+.xp { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); }
+.xp-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.xp-year { position: relative; height: 1em; font: 800 clamp(96px, 14.2vw, 214px)/1 var(--display); letter-spacing: -.065em; overflow: hidden; }
+.xp-year span { position: absolute; inset: 0; color: var(--accent); white-space: nowrap; animation: yin .65s var(--ease) both; }
+.xp-year span.out { animation: yout .5s var(--ease) both; }
+@keyframes yin { from { transform: translateY(105%) rotate(6deg); } }
+@keyframes yout { to { transform: translateY(-105%) rotate(-6deg); } }
+.xp-now { margin-top: 22px; font-size: 17px; font-weight: 600; min-height: 3.2em; }
+.xp-now small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+.xp-main { position: relative; padding-left: clamp(26px, 3.4vw, 52px); padding-block: 22vh 26vh; }
+.xp-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 3px; background: var(--line2); }
+.xp-rail i { position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform-origin: top; transform: scaleY(var(--p, 0)); }
+.xp-rail b { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 17px; height: 17px; border-radius: 50%; background: var(--accent); translate: -50% -50%; box-shadow: 0 0 0 7px rgba(var(--accent-rgb), .18), 0 0 44px 8px rgba(var(--accent-rgb), .5); }
+.xp .gitlog { border: 0; gap: clamp(64px, 12vh, 120px); }
+.xp .commit { display: block; padding: 0; border: 0; opacity: .38; transform: translateX(0); transition: opacity .5s, transform .7s var(--ease); }
+.xp .commit::after { content: none; }
+.xp .commit.now { opacity: 1; transform: translateX(10px); }
+.xp .commit h3 { font-size: clamp(32px, 4.3vw, 62px); line-height: .98; letter-spacing: -.045em; text-wrap: balance; background: linear-gradient(90deg, var(--accent) 50%, var(--text) 50%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent !important; transition: background-position .9s var(--ease); padding-bottom: .1em; }
+.xp .commit.now h3 { background-position: 0 0; }
+.xp .commit .org { font-size: 19px; font-weight: 600; margin-top: 8px; color: var(--text); }
+.xp .commit ul { font-size: 16.5px; }
+.xp .commit-head .type { display: none; }
+@media (min-width: 861px) { .xp .commit-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 860px) {
+  .xp { grid-template-columns: minmax(0, 1fr); }
+  .xp-side { display: none; }
+  .xp-main { padding-block: 10px 40px; }
+  .xp .gitlog { gap: 60px; }
+  .xp .commit { opacity: .5; } .xp .commit.now { transform: none; }
+  .xp .commit-head { margin-bottom: 10px; }
+  .xp .commit-head .when { font: 700 19px var(--display); color: var(--accent); }
+}
+
+/* ---------- Skills: a pit of pills you can grab and throw ---------- */
+.pit-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pit-tabs button { font: 600 15px/1 var(--font); color: var(--text); background: none; border: 1px solid var(--line2); border-radius: 99px; padding: 13px 18px; cursor: pointer; transition: background .25s, color .25s; }
+.pit-tabs button:hover { border-color: var(--accent); }
+.pit-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pit-tabs .shake { margin-left: auto; }
+.pit { position: relative; width: var(--vw); margin-left: calc(50% - var(--vw) / 2); height: clamp(460px, 68vh, 660px); overflow: hidden; border-bottom: 3px solid var(--accent); background: linear-gradient(transparent, rgba(var(--accent-rgb), .13)); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pit::before { content: "SKILLS"; position: absolute; inset: 0; display: grid; place-items: center; font: 800 27vw/1 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px var(--line2); }
+.pill { position: absolute; left: 0; top: 0; display: grid; place-items: center; white-space: nowrap; border-radius: 999px; font-family: var(--display); font-weight: 700; letter-spacing: -.025em; line-height: 1; will-change: transform; cursor: grab; transition: background .35s, color .35s, border-color .35s, opacity .35s; border: 2px solid transparent; }
+.pill.held { cursor: grabbing; z-index: 5; }
+.pill.k0 { background: var(--accent); color: var(--on-accent); }
+.pill.k1 { background: var(--text); color: var(--bg); }
+.pill.k2 { background: var(--bg); color: var(--text); border-color: var(--text); }
+.pill.k3 { background: var(--bg); color: var(--accent); border-color: var(--accent); }
+.pit.pick .pill { background: var(--surface2); color: var(--muted); border-color: var(--line2); }
+.pit.pick .pill.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); z-index: 2; }
+.skills.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) { .pit { height: 600px; } .pit-tabs { gap: 6px; } .pit-tabs button { padding: 12px 14px; font-size: 14px; } .pit-tabs .shake { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .xp-year span, .xp-year span.out { animation: none; } .xp-year span.out { display: none; } .xp .commit { opacity: 1; transition: none; } }

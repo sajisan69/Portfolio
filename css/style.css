@@ -1114,3 +1114,14 @@ footer { padding-inline: 0; }
 [data-theme="light"] .duo-right:hover .jisan-over { opacity: .25; }
 .jisan-over { transition: opacity .6s var(--ease); }
 .duo-right:hover .jisan-over { opacity: .16; } [data-theme="light"] .duo-right:hover .jisan-over { opacity: .18; }
+
+/* v5.9 — phones: close the gap between the name and the photo; search icon instead of a keyboard hint */
+.search-ico { display: none; }
+@media (max-width: 760px) {
+  .duo-right { height: calc(min(76vw, 460px) - 8px); margin-top: 0; }
+  .jisan { align-items: start; padding-top: calc(38px + 1.6vw); }
+}
+@media (hover: none), (max-width: 760px) {
+  #open-palette kbd { display: none; }
+  .search-ico { display: block; }
+}

@@ -6,7 +6,8 @@ const U = "sajisan69", CP_REPO = "CodeForces-Solve", OUT = new URL("../assets/da
 const H = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-snapshot", ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
 const get = async (url, headers = H) => { const r = await fetch(url, { headers }); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); };
 let snap = {}; try { snap = JSON.parse(readFileSync(OUT, "utf8")); } catch {}
-const step = async (name, fn) => { try { snap[name] = await fn(); console.log("✓", name); } catch (e) { console.log("✗", name, "-", e.message, snap[name] != null ? "(kept previous)" : ""); } };
+const failed = [];
+const step = async (name, fn) => { try { snap[name] = await fn(); console.log("✓", name); } catch (e) { failed.push(name); console.log("✗", name, "-", e.message); } };
 
 await step("github", async () => {
   const user = await get(`https://api.github.com/users/${U}`);
@@ -23,6 +24,11 @@ await step("events", async () => (await get(`https://api.github.com/users/${U}/e
 })));
 await step("cpCount", async () => (await get(`https://api.github.com/repos/${U}/${CP_REPO}/contents`)).filter((f) => f.type === "file" && /\.(cpp|cc|c|py|java|kt|rs|go|js)$/i.test(f.name)).length);
 await step("contrib", () => get(`https://github-contributions-api.jogruber.de/v4/${U}?y=last`, {}));
+// Never save a partial snapshot: the site would silently fall back to missing data.
+if (failed.length) {
+  console.error(`\nNot saved, failed: ${failed.join(", ")}. If GitHub rate-limited you (403), set GITHUB_TOKEN or retry in an hour.`);
+  process.exit(1);
+}
 snap.generatedAt = new Date().toISOString();
 writeFileSync(OUT, JSON.stringify(snap));
 console.log("saved", OUT.pathname, Math.round(JSON.stringify(snap).length / 1024), "KB");
