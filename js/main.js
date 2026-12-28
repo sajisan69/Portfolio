@@ -689,11 +689,12 @@
   }
 
   /* ---------- hood: source files, wc, code peek ---------- */
-  const SRC = ["index.html", "css/style.css", "css/upgrade.css", "css/sections.css", "css/finish.css", "css/ending.css", "css/hero.css", "js/main.js", "js/fx.js", "js/upgrade.js", "js/sections.js", "js/finish.js", "js/ending.js", "js/hero.js", "js/terminal.js", "js/config.js"];
+  const SRC = ["index.html", "css/style.css", "css/upgrade.css", "css/sections.css", "css/finish.css", "css/ending.css", "css/hero.css", "css/panels.css", "js/main.js", "js/fx.js", "js/upgrade.js", "js/sections.js", "js/finish.js", "js/ending.js", "js/hero.js", "js/panels.js", "js/terminal.js", "js/config.js"];
   let srcP = null;
   const getSources = () => (srcP ??= location.protocol.startsWith("http")
     ? Promise.all(SRC.map((f) => fetch(f).then((r) => (r.ok ? r.text() : "")).catch(() => ""))).then((t) => SRC.map((f, i) => ({ f, t: t[i] })))
     : Promise.resolve([]));
+  S.sources = getSources;
 
   function renderWc(files) {
     const el = $("#wc-out"); if (!el) return;
