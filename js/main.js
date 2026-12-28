@@ -353,7 +353,7 @@
     const list = S.projectList();
     const cards = list.map((p, i) => {
       const shot = p.image
-        ? `<div class="proj-shot"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" loading="lazy"></div>`
+        ? `<div class="proj-shot"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.name)}" decoding="async"></div>`
         : genPreview(p);
       return `
       <article class="proj${p.featured ? " featured" : ""}">
